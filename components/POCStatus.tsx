@@ -1,6 +1,6 @@
 "use client";
 
-import type { PipelineStage, CrossCuttingLayer } from "@/lib/site-content";
+import type { CrossCuttingLayer, PipelineStage } from "@/lib/site-content";
 import styles from "./POCStatus.module.css";
 
 type POCStatusProps = {
@@ -16,23 +16,26 @@ export function POCStatus({ stages, crossCutting, lang }: POCStatusProps) {
   const spec = all.filter((x) => x.status === "spec").length;
   const total = all.length;
 
-  const t = lang === "fr"
-    ? {
-        tag: "Statut du POC · avril 2026",
-        live: "Live",
-        testing: "En test",
-        spec: "Spec",
-        total: "éléments cartographiés",
-        honest: "Statut revu manuellement : les modules en test ou en spécification ne sont pas présentés comme live."
-      }
-    : {
-        tag: "POC status · April 2026",
-        live: "Live",
-        testing: "In test",
-        spec: "Spec",
-        total: "mapped elements",
-        honest: "Status reviewed manually: modules in test or specification are not presented as live."
-      };
+  const t =
+    lang === "fr"
+      ? {
+          tag: "Bilan R&D Epoch Associés · Conclu août 2026",
+          live: "Live",
+          testing: "En test",
+          spec: "Spec",
+          total: "modules cartographiés",
+          honest:
+            "Audit strict au terme du programme R&D (janv. - août 2026) : chaque module conserve son statut réel (live, en test ou spec), sans sur-vendre les étapes post-IM.",
+        }
+      : {
+          tag: "Epoch Associes R&D Audit · Concluded Aug. 2026",
+          live: "Live",
+          testing: "In test",
+          spec: "Spec",
+          total: "mapped modules",
+          honest:
+            "Strict end-of-program audit (Jan. - Aug. 2026): every module keeps its verified status (live, in test, or spec) without over-claiming post-IM automation.",
+        };
 
   return (
     <div className={styles.shell}>

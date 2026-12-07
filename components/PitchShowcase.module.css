@@ -131,14 +131,14 @@
   letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--text-3); border-bottom: 1px solid var(--border); font-weight: 500;
 }
-.table td { border-bottom: 1px solid rgba(255,255,255,0.03); color: var(--text-2); }
-.table tr:hover td { background: rgba(255,255,255,0.015); }
+.table td { border-bottom: 1px solid rgba(42, 52, 57, 0.12); color: var(--text-2); }
+.table tr:hover td { background: rgba(143, 106, 61, 0.05); }
 .cellBold { color: var(--text) !important; font-weight: 600; }
 .cellGold { color: var(--accent-text) !important; font-weight: 600; }
 
 .tableFootnote {
   margin: 12px 0 0; padding-top: 10px;
-  border-top: 1px solid rgba(255,255,255,0.04);
+  border-top: 1px solid rgba(42, 52, 57, 0.14);
   font-family: var(--font-mono), monospace;
   font-size: 10px; letter-spacing: 0.1em;
   text-transform: uppercase; color: var(--accent);

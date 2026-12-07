@@ -1,6 +1,9 @@
 "use client";
 
 import { startTransition, useState } from "react";
+
+import { useLangStore } from "@/store/lang-store";
+
 import s from "./DealPipeline.module.css";
 
 type PipelineStatus = "live" | "testing" | "spec";
@@ -19,10 +22,17 @@ type DealPipelineProps = {
   stages: PipelineStage[];
 };
 
-const statusLabel: Record<PipelineStatus, string> = {
-  live: "LIVE",
-  testing: "IN TEST",
-  spec: "SPEC",
+const statusLabel: Record<"en" | "fr", Record<PipelineStatus, string>> = {
+  en: {
+    live: "LIVE",
+    testing: "IN TEST",
+    spec: "SPEC",
+  },
+  fr: {
+    live: "LIVE",
+    testing: "EN TEST",
+    spec: "SPEC",
+  },
 };
 
 function Chevron({ expanded }: { expanded: boolean }) {
@@ -47,6 +57,7 @@ function Chevron({ expanded }: { expanded: boolean }) {
 }
 
 export default function DealPipeline({ stages }: DealPipelineProps) {
+  const lang = useLangStore((state) => state.lang);
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   function toggle(id: string) {
@@ -74,7 +85,7 @@ export default function DealPipeline({ stages }: DealPipelineProps) {
                 <span className={s.number}>{stage.number}</span>
                 <span className={s.title}>{stage.title}</span>
                 <span className={`${s.badge} ${s[stage.status]}`}>
-                  {statusLabel[stage.status]}
+                  {statusLabel[lang][stage.status]}
                 </span>
               </span>
               <span className={s.oneLiner}>{stage.oneLiner}</span>
@@ -95,7 +106,9 @@ export default function DealPipeline({ stages }: DealPipelineProps) {
                 </ul>
 
                 <div className={s.insightBlock}>
-                  <span className={s.insightLabel}>Architecture Insight</span>
+                  <span className={s.insightLabel}>
+                    {lang === "fr" ? "Choix d'architecture" : "Architecture Insight"}
+                  </span>
                   <div className={s.insightCallout}>
                     {stage.architectureInsight}
                   </div>

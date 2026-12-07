@@ -78,7 +78,7 @@ export const infraNodes: InfraNode[] = [
       "Reranker: bge-reranker-v2-m3"
     ],
     maReason:
-      "Qdrant powers all internal document retrieval (hybrid dense + BM25 + re-ranking) — it is the infrastructure that lets the system cite every figure to its source document instead of making one up. Two properties make it M&A-grade: strict per-deal isolation (zero leakage between mandates, a legal requirement) and search that does not miss exact numbers — unlike an embed-only setup that confuses \"EBITDA €1.24M\" with \"EBITDA €1.42M\".",
+      "Qdrant powers all internal document retrieval (hybrid dense + BM25 + re-ranking): it is the infrastructure that lets the system cite every figure to its source document instead of making one up. Two properties make it M&A-grade: strict per-deal isolation (zero leakage between mandates, a legal requirement) and search that does not miss exact numbers, unlike an embed-only setup that confuses \"EBITDA €1.24M\" with \"EBITDA €1.42M\".",
     moduleIds: ["sourcing", "pitch", "workshop", "datapack", "bp", "valo", "buyer", "im"]
   },
   {
@@ -271,7 +271,7 @@ export const pipelineStages: PipelineStage[] = [
     details: [
       "Entity Resolution cascade: 3 levels (deterministic fuzzy match, then Qwen 32B local, then frontier model via OpenRouter). Each level fires only if the previous fails.",
       "Dedup pre-ER module to avoid paying 3x for the same company across portals.",
-      "URL Resolution: 4-level cascade (Pappers, Google, aggregators, manual).",
+      "URL Resolution: 4-level cascade (SIRENE/INPI, Google, open directories, manual).",
       "LinkedIn enrichment via Playwright (C-level hiring signals, growth indicators).",
       "Cold data sourcing: multicriteria search on INSEE/INPI to find 5K-15K SMEs that are likely sellable but have not listed anywhere.",
       "PostgreSQL with full-text search + earthdistance extension for geo queries."
@@ -586,7 +586,7 @@ export const comparisonRows: ComparisonRow[] = [
   {
     property: "Memory",
     baseline: "Session memory only. No persistent state from one conversation to the next.",
-    epoch: "The system remembers the deal across its full lifecycle (6–9 months). What's said at Workshop 1 feeds Workshop 2, the business plan, the IM."
+    epoch: "The system remembers the deal across its full lifecycle (6-9 months). What's said at Workshop 1 feeds Workshop 2, the business plan, the IM."
   },
   {
     property: "Facts layer",

@@ -103,15 +103,15 @@
 }
 
 .status_accepted {
-  border: 1px solid rgba(76, 175, 80, 0.4);
-  background: rgba(76, 175, 80, 0.08);
-  color: #8bc894;
+  border: 1px solid rgba(47, 125, 92, 0.48);
+  background: rgba(47, 125, 92, 0.12);
+  color: #1c5b40;
 }
 
 .status_revisiting {
-  border: 1px solid rgba(255, 183, 77, 0.4);
-  background: rgba(255, 183, 77, 0.08);
-  color: #ffb74d;
+  border: 1px solid rgba(155, 107, 63, 0.5);
+  background: rgba(155, 107, 63, 0.14);
+  color: #764a1c;
 }
 
 .status_superseded {

@@ -82,7 +82,7 @@ const thesisFR: ThesisContent = {
     {
       number: "01",
       heading: "L’équation économique ne fonctionne pas",
-      body: "Un mandat de cession sur une transaction de 2M€ génère 80–150K€ d’honoraires de succès. Une équipe IB complète (MD, Directeur, VP, Associé, Analyste) coûte 40-60K€/mois charges comprises. Le compte n’y est pas : impossible de mobiliser une vraie équipe sur 6-9 mois quand les honoraires couvrent à peine deux mois de masse salariale."
+      body: "Un mandat de cession sur une transaction de 2M€ génère 80-150K€ d’honoraires de succès. Une équipe IB complète (MD, Directeur, VP, Associé, Analyste) coûte 40-60K€/mois charges comprises. Le compte n’y est pas : impossible de mobiliser une vraie équipe sur 6-9 mois quand les honoraires couvrent à peine deux mois de masse salariale."
     },
     {
       number: "02",
@@ -97,7 +97,7 @@ const thesisFR: ThesisContent = {
     {
       number: "04",
       heading: "L’infrastructure découle de la contrainte",
-      body: "Si l’on vise un livrable de niveau bancaire avec une équipe réduite, chaque module doit être auditable, chaque chiffre traçable, chaque livrable validé par un banquier. Ce n’est donc pas un chatbot avec une base de données : c’est une infrastructure de process — isolation par dossier, mémoire persistante, traçabilité et validation humaine."
+      body: "Si l’on vise un livrable de niveau bancaire avec une équipe réduite, chaque module doit être auditable, chaque chiffre traçable, chaque livrable validé par un banquier. Ce n’est donc pas un chatbot avec une base de données : c’est une infrastructure de process (isolation par dossier, mémoire persistante, traçabilité et validation humaine)."
     }
   ]
 };
@@ -154,7 +154,7 @@ const infraNodesFR: InfraNode[] = [
       "Reranker : bge-reranker-v2-m3"
     ],
     maReason:
-      "Qdrant porte toute la recherche documentaire interne (RAG hybride dense + BM25 + re-ranking) : c'est l'infrastructure qui permet au système de citer chaque chiffre à sa source au lieu de l'inventer. Deux propriétés rendent cela opérable en M&A : isolation stricte par dossier (zéro fuite entre mandats, obligation juridique) et recherche qui ne manque pas les chiffres exacts — contrairement à un embedding seul, qui confond \"EBITDA 1,24 M€\" et \"EBITDA 1,42 M€\".",
+      "Qdrant porte toute la recherche documentaire interne (RAG hybride dense + BM25 + re-ranking) : c'est l'infrastructure qui permet au système de citer chaque chiffre à sa source au lieu de l'inventer. Deux propriétés rendent cela opérable en M&A : isolation stricte par dossier (zéro fuite entre mandats, obligation juridique) et recherche qui ne manque pas les chiffres exacts, contrairement à un embedding seul, qui confond \"EBITDA 1,24 M€\" et \"EBITDA 1,42 M€\".",
     moduleIds: ["sourcing", "pitch", "workshop", "datapack", "bp", "valo", "buyer", "im"]
   },
   {
@@ -329,7 +329,7 @@ const pipelineStagesFR: PipelineStage[] = [
     details: [
       "Cascade de résolution d’entités à 3 niveaux (matching flou déterministe, puis Qwen 32B local, puis modèle frontier via OpenRouter). Chaque niveau ne se déclenche que si le précédent échoue.",
       "Module de déduplication pré-ER pour éviter de payer 3x la même entreprise provenant de différents portails.",
-      "Résolution d’URL : cascade à 4 niveaux (Pappers, Google, agrégateurs, manuel).",
+      "Résolution d’URL : cascade à 4 niveaux (SIRENE/INPI, Google, annuaires ouverts, manuel).",
       "Enrichissement LinkedIn via Playwright (signaux de recrutement C-level, indicateurs de croissance).",
       "Sourcing froid : recherche multicritères sur INSEE/INPI pour trouver 5K-15K PME probablement cessibles mais non référencées.",
       "PostgreSQL avec recherche plein texte + extension earthdistance pour les requêtes géographiques."
@@ -608,7 +608,7 @@ const comparisonRowsFR: ComparisonRow[] = [
   {
     property: "Mémoire",
     baseline: "Mémoire de session. Aucun état persistant entre deux conversations.",
-    epoch: "Le système se souvient du dossier sur toute sa durée (6–9 mois). Ce qui est dit au Workshop 1 alimente le Workshop 2, le BP, le mémorandum."
+    epoch: "Le système se souvient du dossier sur toute sa durée (6-9 mois). Ce qui est dit au Workshop 1 alimente le Workshop 2, le BP, le mémorandum."
   },
   {
     property: "Couche factuelle",

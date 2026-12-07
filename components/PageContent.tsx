@@ -2,24 +2,24 @@
 
 import Link from "next/link";
 
-import { getContent } from "@/lib/content";
-import type { CrossCuttingLayer, PipelineStage } from "@/lib/site-content";
-import { useLangStore } from "@/store/lang-store";
-import type { Audience } from "@/store/audience-store";
-
 import { ArchitectureExplorer } from "@/components/ArchitectureExplorer";
 import { CockpitMockup } from "@/components/CockpitMockup";
 import DealPipeline from "@/components/DealPipeline";
+import { EvalsBenchmark } from "@/components/EvalsBenchmark";
 import FootballField from "@/components/FootballField";
 import { Navigation } from "@/components/Navigation";
 import { PitchShowcase } from "@/components/PitchShowcase";
 import { POCStatus } from "@/components/POCStatus";
 import { Reveal } from "@/components/Reveal";
 import { SectionObserver } from "@/components/SectionObserver";
+import { WorkflowCompare } from "@/components/WorkflowCompare";
+import { getContent } from "@/lib/content";
+import type { CrossCuttingLayer, PipelineStage } from "@/lib/site-content";
+import type { Audience } from "@/store/audience-store";
+import { useLangStore } from "@/store/lang-store";
+import type { Lang } from "@/store/lang-store";
 
 import styles from "../app/page.module.css";
-
-type Lang = "fr" | "en";
 
 type PageContentProps = {
   audience?: Audience;
@@ -31,95 +31,203 @@ type SectionCopy = {
   lead: string;
 };
 
-type PageCopy = {
-  nav: Array<{ id: string; label: string }>;
-  hero: {
-    eyebrow: string;
-    title: string;
-    lead: string;
-    note: string;
-    primary: string;
-    secondary: string;
-  };
-  facts: Array<{ label: string; value: string; detail: string }>;
-  problem: SectionCopy & {
-    cards: Array<{ title: string; body: string }>;
-  };
-  method?: SectionCopy & {
-    cards: Array<{ title: string; body: string }>;
-  };
-  built: SectionCopy & {
-    cards: Array<{ label: string; value: string; body: string }>;
-  };
-  architecture: SectionCopy;
-  pipeline: SectionCopy;
-  control: SectionCopy & {
-    steps: Array<{ title: string; body: string }>;
-  };
-  proof: SectionCopy & {
-    caveat: string;
-  };
-  limits: SectionCopy & {
-    items: Array<{ title: string; body: string }>;
-  };
-  contact: SectionCopy & {
-    email: string;
-    linkedin: string;
-    pdf: string;
-    decisions: string;
-    operatorLink: string;
-    bankerLink: string;
-  };
+type CareerItem = {
+  date: string;
+  role: string;
+  org: string;
+  detail: string;
+  current?: boolean;
 };
+
+function CareerStrip({ lang }: { lang: Lang }) {
+  const isFR = lang === "fr";
+  const items: CareerItem[] = isFR
+    ? [
+        {
+          date: "Août 2026 - Présent",
+          role: "Consultant Indépendant IA & Stratégie",
+          org: "Mission confidentielle · Europe",
+          detail:
+            "Cadrage d'un système agentique M&A / CorpDev multi-modules pour un groupe européen de conseil et d'ingénierie.",
+          current: true,
+        },
+        {
+          date: "Janv. 2026 - Août 2026",
+          role: "Fondateur · Programme R&D",
+          org: "Epoch Associés (conclu août 2026)",
+          detail:
+            "Architecture de 12 étapes + 2 couches de contrôle pour l'exécution M&A, base 7M acquéreurs, RAG hybride et cockpit HITL.",
+        },
+        {
+          date: "Mars 2022 - Janv. 2026",
+          role: "M&A Associate · Global Tech Group",
+          org: "Lincoln International",
+          detail:
+            "10+ mandats tech en 4 ans (>1 Md€ EV), 5 deals closés (Medadom 200M€, Sciforma 250M€, TopSolid 150M€, Tinyclues ~50M€, Pictime ~50M€).",
+        },
+        {
+          date: "Juin 2021 - Mars 2022",
+          role: "Analyste Growth Equity / PE",
+          org: "Sagard",
+          detail:
+            "Analyse d'investissement et suivi d'exécution sur Laboratoire Destaing, Dilitrust et I-Tracing.",
+        },
+        {
+          date: "Mars 2020 - Sept. 2020",
+          role: "Analyste M&A Stagiaire · Santé",
+          org: "BNP Paribas",
+          detail:
+            "Support d'exécution sur le mandat Inovie (1,5 Md€ EV).",
+        },
+      ]
+    : [
+        {
+          date: "Aug. 2026 - Present",
+          role: "Independent AI & Strategy Consultant",
+          org: "Confidential Mandate · Europe",
+          detail:
+            "Scoping a confidential agentic M&A / CorpDev workflow system for a European engineering & consulting group.",
+          current: true,
+        },
+        {
+          date: "Jan. 2026 - Aug. 2026",
+          role: "Founder · M&A AI R&D",
+          org: "Epoch Associes (concluded Aug. 2026)",
+          detail:
+            "12-stage + 2-layer agentic M&A execution architecture, 7M-entity buyer DB, hybrid RAG and HITL control cockpit.",
+        },
+        {
+          date: "Mar. 2022 - Jan. 2026",
+          role: "M&A Associate · Global Technology Group",
+          org: "Lincoln International",
+          detail:
+            "10+ tech mandates over 4 years (EUR 1bn+ EV), 5 closed deals (Medadom 200M, Sciforma 250M, TopSolid 150M, Tinyclues c.50M, Pictime c.50M).",
+        },
+        {
+          date: "Jun. 2021 - Mar. 2022",
+          role: "Growth Equity / PE Analyst",
+          org: "Sagard",
+          detail:
+            "Investment evaluation and execution across Laboratoire Destaing, Dilitrust and I-Tracing.",
+        },
+        {
+          date: "Mar. 2020 - Sep. 2020",
+          role: "M&A Analyst Intern · Healthcare",
+          org: "BNP Paribas",
+          detail:
+            "Execution support on the Inovie transaction (EUR 1.5bn EV).",
+        },
+      ];
+
+  return (
+    <div className={styles.careerBand}>
+      <div className={styles.careerHeader}>
+        <span>
+          {isFR
+            ? "Parcours · Exécution M&A, Private Equity & Systèmes Agentiques"
+            : "Track Record · M&A Execution, Private Equity & Agentic AI"}
+        </span>
+        <div className={styles.careerLinks}>
+          <a href="mailto:julien@jbouix.com">julien@jbouix.com</a>
+          <a
+            href="https://www.linkedin.com/in/julien-bouix/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+          <a
+            href="https://github.com/JulienBouix1"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <div className={styles.careerGrid}>
+        {items.map((item) => (
+          <article
+            key={item.date}
+            className={`${styles.careerItem} ${item.current ? styles.careerItemCurrent : ""}`}
+          >
+            <span className={styles.careerDate}>{item.date}</span>
+            <strong className={styles.careerRole}>{item.role}</strong>
+            <span className={styles.careerOrg}>{item.org}</span>
+            <p className={styles.careerDetail}>{item.detail}</p>
+          </article>
+        ))}
+      </div>
+
+      <div className={styles.educationBar}>
+        <div>
+          <strong>{isFR ? "Formation" : "Education"}</strong>
+          {isFR
+            ? "EDHEC Business School (2017-2021, MiM + MSc Corporate Finance) · Univ. Paris Nanterre (2015-2017, Double Licence Maths Appliquées & Économie)"
+            : "EDHEC Business School (2017-2021, MiM + MSc Corporate Finance) · Univ. Paris Nanterre (2015-2017, Dual Degree Applied Math & Economics)"}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function DeliveryMap({
   stages,
   crossCutting,
-  lang
+  lang,
 }: {
   stages: PipelineStage[];
   crossCutting: CrossCuttingLayer[];
   lang: Lang;
 }) {
-  const statusLabels = lang === "fr"
-    ? { live: "Live", testing: "En test", spec: "Spec" }
-    : { live: "Live", testing: "In test", spec: "Spec" };
-  const shortTitles: Record<string, string> = lang === "fr"
-    ? {
-        sourcing: "Sourcing",
-        pitch: "Pitch",
-        mandate: "Mandat",
-        workshop: "Workshop",
-        datapack: "Datapack",
-        bp: "BP",
-        valo: "Valo",
-        buyer: "Acquéreurs",
-        im: "IM",
-        "post-im": "Post-IM",
-        "qa-agent": "Q&A",
-        anonymization: "Dataroom"
-      }
-    : {
-        sourcing: "Sourcing",
-        pitch: "Pitch",
-        mandate: "Mandate",
-        workshop: "Workshop",
-        datapack: "Datapack",
-        bp: "BP",
-        valo: "Valuation",
-        buyer: "Buyers",
-        im: "IM",
-        "post-im": "Post-IM",
-        "qa-agent": "Q&A",
-        anonymization: "Dataroom"
-      };
+  const statusLabels =
+    lang === "fr"
+      ? { live: "Live", testing: "En test", spec: "Spec" }
+      : { live: "Live", testing: "In test", spec: "Spec" };
+  const shortTitles: Record<string, string> =
+    lang === "fr"
+      ? {
+          sourcing: "Sourcing",
+          pitch: "Pitch",
+          mandate: "Mandat",
+          workshop: "Workshop",
+          datapack: "Datapack",
+          bp: "BP",
+          valo: "Valo",
+          buyer: "Acquéreurs",
+          im: "IM",
+          "post-im": "Post-IM",
+          "qa-agent": "Q&A",
+          anonymization: "Dataroom",
+        }
+      : {
+          sourcing: "Sourcing",
+          pitch: "Pitch",
+          mandate: "Mandate",
+          workshop: "Workshop",
+          datapack: "Datapack",
+          bp: "BP",
+          valo: "Valuation",
+          buyer: "Buyers",
+          im: "IM",
+          "post-im": "Post-IM",
+          "qa-agent": "Q&A",
+          anonymization: "Dataroom",
+        };
 
   return (
     <div className={styles.deliveryMap}>
       <div className={styles.deliveryHead}>
         <div>
-          <span>{lang === "fr" ? "Cartographie d'exécution" : "Delivery map"}</span>
-          <strong>{lang === "fr" ? "12 étapes séquentielles + 2 couches transversales" : "12 sequential stages + 2 cross-cutting layers"}</strong>
+          <span>
+            {lang === "fr" ? "Cartographie d'exécution" : "Delivery map"}
+          </span>
+          <strong>
+            {lang === "fr"
+              ? "12 étapes séquentielles + 2 couches transversales"
+              : "12 sequential stages + 2 cross-cutting layers"}
+          </strong>
         </div>
         <div className={styles.deliveryLegend}>
           {(["live", "testing", "spec"] as const).map((status) => (
@@ -139,7 +247,10 @@ function DeliveryMap({
 
       <ol className={styles.deliveryTrack}>
         {stages.map((stage) => (
-          <li key={stage.id} className={`${styles.deliveryStage} ${styles[`deliveryStage_${stage.status}`]}`}>
+          <li
+            key={stage.id}
+            className={`${styles.deliveryStage} ${styles[`deliveryStage_${stage.status}`]}`}
+          >
             <span>{stage.number}</span>
             <strong>{shortTitles[stage.id] ?? stage.title}</strong>
           </li>
@@ -151,7 +262,10 @@ function DeliveryMap({
           {lang === "fr" ? "Couches transversales" : "Cross-cutting layers"}
         </span>
         {crossCutting.map((layer) => (
-          <div key={layer.id} className={`${styles.deliveryRail} ${styles[`deliveryRail_${layer.status}`]}`}>
+          <div
+            key={layer.id}
+            className={`${styles.deliveryRail} ${styles[`deliveryRail_${layer.status}`]}`}
+          >
             <strong>{layer.title}</strong>
             <span>{statusLabels[layer.status]}</span>
           </div>
@@ -161,78 +275,119 @@ function DeliveryMap({
   );
 }
 
-function ExecutionBlueprint({ lang, audience }: { lang: Lang; audience: Audience }) {
-  const t = lang === "fr"
+function ExecutionBlueprint({ lang }: { lang: Lang }) {
+  const isFR = lang === "fr";
+  const t = isFR
     ? {
-        eyebrow: "Carte de transformation",
-        title: audience === "banker"
-          ? "Le mandat devient une suite de portes de contrôle."
-          : "Un processus expert devient un système opérable.",
-        lead: audience === "banker"
-          ? "La démonstration importante n'est pas qu'un LLM peut rédiger. C'est qu'un geste M&A peut être découpé en contrat de module, contrôlé par des garde-fous, puis arbitré par le banquier."
-          : "Le coeur du projet est cette transformation : passer d'un savoir tacite à des contrats, statuts, garde-fous et décisions que l'on peut piloter.",
+        eyebrow: "Méthode de déploiement IA",
+        title: "Transformer un processus expert en système opérable.",
+        lead: "La valeur opérationnelle vient de la décomposition : convertir un savoir tacite en contrats d'interface, garde-fous qualité et boucles de validation mesurables.",
         columns: [
           {
             label: "01",
             title: "Geste métier",
-            items: ["Qualifier une opportunité", "Préparer un pitch", "Retraiter un EBITDA", "Construire une liste d'acquéreurs", "Rédiger un IM"],
+            items: [
+              "Screener des cibles M&A",
+              "Extraire FEC et liasses",
+              "Retraiter un EBITDA",
+              "Qualifier une liste acquéreurs",
+              "Préparer un mémo IC",
+            ],
           },
           {
             label: "02",
             title: "Contrat module",
-            items: ["Entrées identifiées", "Sources assignées", "Livrable attendu", "Statut live / test / spec", "Responsable humain"],
+            items: [
+              "Schéma Pydantic typé",
+              "Sources primaires assignées",
+              "Livrable déterministe",
+              "Statut live / test / spec",
+              "Responsable humain identifié",
+            ],
           },
           {
             label: "03",
             title: "Garde-fou qualité",
-            items: ["Citation obligatoire", "Tag de fiabilité", "Contrôle des contradictions", "Devil's Advocate", "File HITL"],
+            items: [
+              "require_citation=True",
+              "Tag de fiabilité obligatoire",
+              "Détection de contradictions",
+              "Challenge Devil's Advocate",
+              "File HITL bloquante",
+            ],
           },
           {
             label: "04",
-            title: "Décision",
-            items: ["Approuver", "Corriger", "Bloquer", "Escalader", "Envoyer soi-même"],
+            title: "Décision & mémoire",
+            items: [
+              "Approuver / éditer / rejeter",
+              "Routage vers SKILL / MEMORY",
+              "Audit trail coût & latence",
+              "No Send Ever garanti",
+              "Amélioration continue",
+            ],
           },
         ],
         outcomes: [
-          { label: "Ce que ça prouve", value: "décomposition réelle du métier" },
-          { label: "Ce que ça révèle", value: "les POC cassent aux garde-fous qualité" },
-          { label: "Ce qui reste humain", value: "jugement, relation, négociation" },
+          { label: "Ce que cela prouve", value: "décomposition end-to-end du métier" },
+          { label: "Ce que cela évite", value: "démos IA fragiles sans évals" },
+          { label: "Ce qui reste humain", value: "jugement, gouvernance, négociation" },
         ],
       }
     : {
-        eyebrow: "Transformation map",
-        title: audience === "banker"
-          ? "The mandate becomes a sequence of control gates."
-          : "An expert process becomes an operable system.",
-        lead: audience === "banker"
-          ? "The important demonstration is not that an LLM can write. It is that an M&A action can be decomposed into a module contract, checked by quality gates, then arbitrated by the banker."
-          : "The core of the project is this transformation: moving from tacit expertise to contracts, statuses, quality gates and decisions that can be operated.",
+        eyebrow: "AI deployment method",
+        title: "Turning tacit expert workflows into operable systems.",
+        lead: "Real operational leverage comes from decomposition: turning tacit domain judgment into typed module contracts, refusal gates, and auditable feedback loops.",
         columns: [
           {
             label: "01",
-            title: "Business action",
-            items: ["Qualify an opportunity", "Prepare a pitch", "Restate EBITDA", "Build a buyer list", "Draft an IM"],
+            title: "Domain action",
+            items: [
+              "Screen M&A / CorpDev targets",
+              "Parse FEC & tax filings",
+              "Restate EBITDA bridges",
+              "Score strategic acquirers",
+              "Draft IC memos & Q&A",
+            ],
           },
           {
             label: "02",
             title: "Module contract",
-            items: ["Inputs identified", "Sources assigned", "Expected output", "Live / test / spec status", "Human owner"],
+            items: [
+              "Typed Pydantic I/O schema",
+              "Authoritative primary sources",
+              "Deterministic workbook output",
+              "Explicit live / test / spec status",
+              "Named human owner",
+            ],
           },
           {
             label: "03",
             title: "Quality gate",
-            items: ["Mandatory citation", "Reliability tag", "Contradiction check", "Devil's Advocate", "HITL queue"],
+            items: [
+              "require_citation=True",
+              "Mandatory reliability tag",
+              "Cross-source contradiction check",
+              "Adversarial Devil's Advocate",
+              "Blocking HITL review queue",
+            ],
           },
           {
             label: "04",
-            title: "Decision",
-            items: ["Approve", "Correct", "Block", "Escalate", "Send manually"],
+            title: "Decision & memory",
+            items: [
+              "Approve / edit / reject",
+              "Route signal to SKILL / MEMORY",
+              "Cost & latency observability",
+              "No Send Ever invariant",
+              "Compounding accuracy",
+            ],
           },
         ],
         outcomes: [
-          { label: "What it proves", value: "real decomposition of the craft" },
-          { label: "What it reveals", value: "POCs break at quality gates" },
-          { label: "What stays human", value: "judgment, relationship, negotiation" },
+          { label: "What it proves", value: "end-to-end workflow decomposition" },
+          { label: "What it avoids", value: "fragile AI demos without evals" },
+          { label: "What stays human", value: "judgment, governance, negotiation" },
         ],
       };
 
@@ -268,489 +423,477 @@ function ExecutionBlueprint({ lang, audience }: { lang: Lang; audience: Audience
   );
 }
 
-const copy: Record<Audience, Record<Lang, PageCopy>> = {
-  banker: {
-    fr: {
-      nav: [
-        { id: "problem", label: "Problème" },
-        { id: "built", label: "Construit" },
-        { id: "architecture", label: "Architecture" },
-        { id: "pipeline", label: "Pipeline" },
-        { id: "control", label: "Contrôle" },
-        { id: "valuation", label: "Valo" },
-        { id: "proof", label: "Exemple" },
-        { id: "limits", label: "Limites" },
-        { id: "contact", label: "Contact" },
-      ],
-      hero: {
-        eyebrow: "Portfolio technique M&A",
-        title: "Epoch Associés est né d'une question : l'exécution M&A small-cap est-elle automatisable ?",
-        lead:
-          "Pendant trois mois, nous avons travaillé sur Epoch Associés : un cabinet d'exécution M&A assistée par IA pour des mandats de cession français de 500K€ à 10M€ EV. Les différents POC n'atteignent pas encore les standards attendus en M&A ; le projet est donc mis en attente. Cette page documente ce qui a été construit, ce qui fonctionne, ce qui bloque et ce que cette expérience démontre.",
-        note:
-          "Objectif du portfolio : documenter le travail réalisé sur Epoch et permettre à un banquier de comprendre ce qui fonctionne, ce qui bloque, et pourquoi je candidate maintenant à des rôles M&A.",
-        primary: "Voir le système",
-        secondary: "Page opérateur",
-      },
-      facts: [
-        { label: "Marché visé", value: "500K-10M€ EV", detail: "cessions small-cap françaises" },
-        { label: "Rôle", value: "Produit + M&A", detail: "spécifications, architecture, validation métier" },
-        { label: "Période", value: "2025-2026", detail: "trois mois de build intensif sur le POC" },
-        { label: "Position actuelle", value: "En pause", detail: "POC réels, qualité finale encore insuffisante" },
-      ],
-      problem: {
-        eyebrow: "Pourquoi tenter ce projet",
-        title: "Le small-cap a besoin de rigueur bancaire, mais pas du modèle de coûts d'une banque d'affaires.",
-        lead:
-          "Sur un mandat à 2M€ EV, les honoraires ne financent pas une équipe MD / Director / VP / Associate / Analyst pendant six à neuf mois. Le risque est connu : moins de préparation, moins de recherche acquéreurs, moins de structuration, donc un taux de succès au closing en chute libre.",
-        cards: [
-          {
-            title: "Le coût de production ne colle pas",
-            body: "Un mandat small-cap peut payer 80-150K€ de success fee. Une équipe IB complète coûte vite 40-60K€ par mois. L'équation ne tient pas si l'on reproduit le modèle mid-cap.",
-          },
-          {
-            title: "Le travail junior reste indispensable",
-            body: "Sourcing, collecte documentaire, recherche d'acquéreurs, comparables, préparation de trames, rédaction initiale : ce travail détermine la qualité du processus, mais il est difficile à rentabiliser sur les petits dossiers.",
-          },
-          {
-            title: "Le banquier ne doit pas disparaître",
-            body: "Le jugement commercial, la relation dirigeant, la négociation et la décision finale restent humains. Le projet vise la production, pas l'autorité.",
-          },
-        ],
-      },
-      method: {
-        eyebrow: "Ce que le POC a vraiment testé",
-        title: "Avant d'automatiser un mandat, il fallait transformer le métier en système.",
-        lead:
-          "L'intérêt d'Epoch Associés n'est pas l'IA en soi. C'est la formalisation d'un processus M&A largement tacite : quelles données demander, quelles sources croire, quel livrable produire, quand bloquer, quand escalader, et quelle décision doit rester humaine.",
-        cards: [
-          {
-            title: "Tacite → explicite",
-            body: "Transformer les gestes métier en entrées, sorties, critères de qualité et points de validation. Sans cette couche, le système produit du texte ; avec elle, il devient auditable.",
-          },
-          {
-            title: "Production → blocage",
-            body: "Un module ne doit pas seulement générer un pitch, un datapack ou une shortlist. Il doit aussi savoir refuser de sortir si les sources, la valorisation ou la logique acquéreur sont insuffisantes.",
-          },
-          {
-            title: "Correction → mémoire",
-            body: "Une correction banquier ne doit pas rester une retouche locale. Elle doit être captée, classée et réutilisée pour durcir le module concerné sur le dossier suivant.",
-          },
-        ],
-      },
-      built: {
-        eyebrow: "Ce qui a été construit",
-        title: "Une chaîne de modules assistée par IA, pas un chatbot.",
-        lead:
-          "L'IA est assumée, mais encadrée. Epoch Associés a été conçu comme une chaîne de modules : chaque module reçoit des données, produit un livrable et doit passer par une validation humaine. Le point important est la décomposition du processus M&A, pas une promesse de génération automatique.",
-        cards: [
-          { label: "Prospects", value: "500K fiches", body: "Base de prospects et annonces structurées à partir de portails et d'open data française." },
-          { label: "Acquéreurs", value: "7M fiches", body: "Base acquéreurs française avec faits financiers et matching déterministe." },
-          { label: "Modules dossier", value: "Pitch → IM", body: "Pitch, atelier management, datapack, business plan, valorisation, matching acquéreurs, rédaction IM." },
-          { label: "Contrôle", value: "HITL", body: "Cockpit, runs API, runner, files de validation et principe No Send Ever." },
-        ],
-      },
-      architecture: {
-        eyebrow: "Architecture",
-        title: "Chaque brique répond à un risque concret de dossier.",
-        lead:
-          "Fuite de données entre mandats, chiffre halluciné, coût d'API, source non traçable, email envoyé trop tôt : les choix techniques ne sont pas décoratifs. Ils découlent des contraintes M&A.",
-      },
-      pipeline: {
-        eyebrow: "Pipeline",
-        title: "Le périmètre réel s'arrête au mémorandum. Le closing reste chez le banquier.",
-        lead:
-          "Les modules couvrent l'origination, le pré-mandat et la production des livrables jusqu'à l'IM. Les étapes post-IM existent surtout comme spécifications ou briques partielles ; elles ne doivent pas être présentées comme un processus autonome de closing.",
-      },
-      control: {
-        eyebrow: "Contrôle humain",
-        title: "Le garde-fou central : aucun livrable externe sans validation.",
-        lead:
-          "Le cockpit est la surface qui rend le système opérable. Les agents préparent; le banquier approuve, modifie ou rejette. La correction devient ensuite un signal durable pour le module concerné.",
-        steps: [
-          { title: "L'agent produit", body: "analyse, brouillon, retraitement ou recommandation" },
-          { title: "La sortie entre en file", body: "artefact visible dans le cockpit Analyste" },
-          { title: "Le banquier tranche", body: "valide, corrige, rejette ; jamais d'envoi automatique" },
-          { title: "La correction est routée", body: "mémoire, règle métier ou backlog module" },
-        ],
-      },
-      proof: {
-        eyebrow: "Exemple de livrable",
-        title: "Projet Atlas montre l'intention; il ne doit pas masquer les limites du POC.",
-        lead:
-          "Le cas Atlas est synthétique et calibré small-cap. Il sert à rendre visible le type de livrable recherché: recherche publique, valorisation, acquéreurs, logique industrielle. Il ne remplace pas une preuve de production sur un mandat réel.",
-        caveat:
-          "Point important : les derniers audits de pitch montrent que la chaîne peut encore produire un document non envoyable. Le bon apprentissage n'est pas de polir le PDF, mais de bloquer l'export quand les garde-fous qualité échouent.",
-      },
-      limits: {
-        eyebrow: "Limites actuelles",
-        title: "Le POC est utile pour comprendre le système. Il n'est pas encore un produit M&A vendable tel quel.",
-        lead:
-          "C'est précisément pour cela que ce portfolio existe: montrer le travail de structuration, pas prétendre que le système a déjà remplacé une équipe deal.",
-        items: [
-          { title: "Qualité livrable", body: "Certains pitches générés n'atteignent pas le standard bancaire. Les garde-fous sources, acquéreurs et valorisation doivent bloquer plus tôt." },
-          { title: "Liste acquéreurs", body: "La base est réelle, mais une liste de qualité client exige encore une supervision sur la capacité financière, la logique d'acquisition et la pertinence sectorielle." },
-          { title: "Valorisation", body: "L'architecture multi-méthode existe; la preuve robuste sur dossiers réels reste partielle." },
-          { title: "Modules aval", body: "IM, email intelligence et post-IM ne doivent pas être racontés comme entièrement productisés." },
-        ],
-      },
-      contact: {
-        eyebrow: "Contact",
-        title: "Discuter du projet, du M&A small-cap ou d'une opportunité.",
-        lead:
-          "Je candidate à des rôles M&A et je peux détailler aussi bien le raisonnement deal que le travail de structuration produit réalisé sur Epoch Associés.",
-        email: "Email",
-        linkedin: "LinkedIn",
-        pdf: "PDF de présentation",
-        decisions: "Décisions techniques",
-        operatorLink: "Voir la page opérateur",
-        bankerLink: "Voir la page M&A",
-      },
+function LincolnDealsStrip({ lang }: { lang: Lang }) {
+  const isFR = lang === "fr";
+  const deals = [
+    {
+      name: "Medadom",
+      ev: "EUR 200M",
+      sector: isFR ? "HealthTech · Télémédecine" : "HealthTech · Telemedicine",
     },
+    {
+      name: "Sciforma",
+      ev: "EUR 250M",
+      sector: isFR ? "SaaS B2B · PPM Software" : "B2B SaaS · PPM Software",
+    },
+    {
+      name: "TopSolid",
+      ev: "EUR 150M",
+      sector: isFR ? "Logiciel industriel CAD/CAM" : "Industrial CAD/CAM Software",
+    },
+    {
+      name: "Tinyclues",
+      ev: "c. EUR 50M",
+      sector: isFR ? "AI Marketing SaaS" : "AI Marketing SaaS",
+    },
+    {
+      name: "Pictime",
+      ev: "c. EUR 50M",
+      sector: isFR ? "Cloud & Services IT" : "Cloud & Managed IT",
+    },
+  ];
+
+  return (
+    <div className={styles.dealsStrip}>
+      <div className={styles.dealsHead}>
+        <span>
+          {isFR
+            ? "Exécution transactionnelle · Lincoln International (2022-2026)"
+            : "Transaction execution · Lincoln International (2022-2026)"}
+        </span>
+        <strong>
+          {isFR
+            ? "10+ mandats Tech · >1 Md€ EV · 5 transactions closées"
+            : "10+ Tech mandates · EUR 1bn+ EV · 5 closed transactions"}
+        </strong>
+      </div>
+      <div className={styles.dealsGrid}>
+        {deals.map((d) => (
+          <article key={d.name} className={styles.dealCard}>
+            <strong>{d.name}</strong>
+            <span>{d.ev}</span>
+            <p>{d.sector}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+type CopyBundle = {
+  nav: Array<{ id: string; label: string }>;
+  hero: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    note: string;
+    primary: string;
+    primaryHref: string;
+    secondary: string;
+  };
+  facts: Array<{ label: string; value: string; detail: string }>;
+  advisory?: SectionCopy & {
+    cards: Array<{ tag: string; title: string; body: string }>;
+  };
+  compare: SectionCopy;
+  evals: SectionCopy;
+  system: SectionCopy;
+  control: SectionCopy & {
+    steps: Array<{ title: string; body: string }>;
+  };
+  execution?: SectionCopy & {
+    caveatTitle: string;
+    caveatBody: string;
+  };
+  contact: SectionCopy & {
+    email: string;
+    linkedin: string;
+    github: string;
+    pdf: string;
+    decisions: string;
+    entityStudy: string;
+    switchLabel: string;
+  };
+};
+
+const copy: Record<Audience, Record<Lang, CopyBundle>> = {
+  banker: {
     en: {
       nav: [
-        { id: "problem", label: "Problem" },
-        { id: "built", label: "Built" },
-        { id: "architecture", label: "Architecture" },
-        { id: "pipeline", label: "Pipeline" },
-        { id: "control", label: "Control" },
-        { id: "valuation", label: "Valuation" },
-        { id: "proof", label: "Example" },
-        { id: "limits", label: "Limits" },
+        { id: "compare", label: "Compare" },
+        { id: "evals", label: "Evals" },
+        { id: "system", label: "System" },
+        { id: "control", label: "HITL" },
+        { id: "execution", label: "Valuation" },
         { id: "contact", label: "Contact" },
       ],
       hero: {
-        eyebrow: "Technical M&A portfolio",
-        title: "Epoch Associés began with one question: can small-cap M&A execution be automated?",
-        lead:
-          "For three months, we worked on Epoch Associés: an AI-assisted M&A execution firm for French small-cap sell-side mandates between €500K and €10M EV. The POCs do not yet meet M&A standards; the project is therefore on hold. This page documents what was built, what works, what blocks, and what the experience demonstrates.",
-        note:
-          "Purpose of the portfolio: document the work done on Epoch and help a banker understand what works, what blocks, and why I am now applying to M&A roles.",
-        primary: "See the system",
-        secondary: "Operator page",
+        eyebrow: "Julien Bouix · Tech M&A & Agentic Systems",
+        title: "Four years of Tech M&A execution. One audited multi-agent deal system.",
+        lead: "Former Tech M&A Associate at Lincoln International (10+ mandates, EUR 1bn+ EV, 5 closed deals). From Jan. to Aug. 2026, I led the Epoch Associes R&D program to test how far small-cap M&A execution can be structured into deterministic financial extraction, hybrid RAG and human-in-the-loop review gates. Since Aug. 2026, I advise a European engineering & consulting group on scoping a confidential agentic M&A/CorpDev workflow system.",
+        note: "Designed for M&A, Private Equity and CorpDev leaders: every benchmark, guardrail and deliverable here reflects banker-grade standards where zero invented figures and strict mandate isolation are non-negotiable.",
+        primary: "Inspect the system",
+        primaryHref: "#compare",
+        secondary: "Operator & Advisory view",
       },
       facts: [
-        { label: "Target market", value: "500K-10M€ EV", detail: "French small-cap sell-side" },
-        { label: "Role", value: "Product + M&A", detail: "specs, architecture, domain validation" },
-        { label: "Period", value: "2025-2026", detail: "three months of intensive POC build" },
-        { label: "Current position", value: "On hold", detail: "real POCs, final quality still insufficient" },
+        {
+          label: "M&A Track Record",
+          value: "EUR 1bn+ EV",
+          detail: "10+ tech mandates at Lincoln International, 5 closed deals",
+        },
+        {
+          label: "Current Mandate",
+          value: "Aug. 2026+",
+          detail: "Independent AI & Strategy Consultant (European engineering group)",
+        },
+        {
+          label: "Epoch R&D Program",
+          value: "Jan.-Aug. 2026",
+          detail: "Concluded R&D build: 12 deal stages + 2 cross-cutting control layers",
+        },
+        {
+          label: "Data & Evals",
+          value: "7M · 0% err",
+          detail: "7M buyer DB, $0.002/entity cascade, 0% hallucinated SIREN",
+        },
       ],
-      problem: {
-        eyebrow: "Why attempt this",
-        title: "Small-cap needs banker-grade rigor, but not the cost base of an investment bank.",
-        lead:
-          "On a €2M EV mandate, the fee pool cannot fund a full MD / Director / VP / Associate / Analyst team for six to nine months. The usual consequence is less preparation, less buyer work and less structure, which sharply lowers the probability of closing.",
-        cards: [
-          { title: "Production cost does not fit", body: "A small-cap mandate may pay €80-150K of success fee. A full IB team can cost €40-60K per month. The mid-cap staffing model does not translate." },
-          { title: "Junior execution work still matters", body: "Sourcing, document collection, buyer research, comps, workshop prep, first drafts: this work drives process quality, but is hard to monetize on small deals." },
-          { title: "The banker must remain in control", body: "Commercial judgment, owner relationship, negotiation and final decisions stay human. The project targets production, not authority." },
-        ],
+      compare: {
+        eyebrow: "01 · Execution discipline",
+        title: "Naive LLM prompting fails M&A standards. Typed, cited pipelines do not.",
+        lead: "Generic chat workflows break on financial figures, legal identifiers and cross-version dataroom documents. Compare three core transaction tasks side by side.",
       },
-      method: {
-        eyebrow: "What the POC really tested",
-        title: "Before automating a mandate, the craft had to become a system.",
-        lead:
-          "The core value of Epoch Associés is not AI in itself. It is the formalization of a largely tacit M&A process: what data to request, which sources to trust, what deliverable to produce, when to block, when to escalate, and which decisions must remain human.",
-        cards: [
-          {
-            title: "Tacit → explicit",
-            body: "Turn deal craft into inputs, outputs, quality criteria and review points. Without that layer, the system produces text; with it, it becomes auditable.",
-          },
-          {
-            title: "Production → blocking",
-            body: "A module should not only generate a pitch, datapack or buyer list. It must also refuse output when sources, valuation or buyer rationale are too weak.",
-          },
-          {
-            title: "Correction → memory",
-            body: "A banker correction should not remain a one-off edit. It should be captured, classified and reused to harden the relevant module on the next deal.",
-          },
-        ],
+      evals: {
+        eyebrow: "02 · Benchmarks & guardrails",
+        title: "Measured unit economics, exact numeric recall, and four deliberate refusal gates.",
+        lead: "Reliability in financial workflows is engineered at the schema and retrieval layers, not wished into a prompt. Below are the measured cascade numbers and end-of-program module statuses.",
       },
-      built: {
-        eyebrow: "What was built",
-        title: "An AI-assisted module chain, not a chatbot.",
-        lead:
-          "AI is explicit, but constrained. Epoch Associés was designed as a chain of modules: each module receives data, produces a deliverable, and goes through human validation. The important point is the decomposition of the M&A process, not a promise of automatic generation.",
-        cards: [
-          { label: "Prospects", value: "500K records", body: "Prospect and announcement base structured from portals and French open data." },
-          { label: "Buyers", value: "7M records", body: "French acquirer database with financial facts and deterministic matching." },
-          { label: "Deal modules", value: "Pitch -> IM", body: "Pitch, workshop, datapack, business plan, valuation, buyer matching, IM drafting." },
-          { label: "Control plane", value: "HITL", body: "Cockpit, runs API, runner, review queues, and No Send Ever." },
-        ],
-      },
-      architecture: {
-        eyebrow: "Architecture",
-        title: "Every component maps to a concrete deal risk.",
-        lead:
-          "Cross-deal leakage, hallucinated figures, API cost, untraceable sources, premature emails: technical choices are not decorative. They follow from M&A constraints.",
-      },
-      pipeline: {
-        eyebrow: "Pipeline",
-        title: "The real scope stops at the memorandum. Closing remains with the banker.",
-        lead:
-          "The modules cover origination, pre-mandate work and deliverable production up to the IM. Post-IM stages exist mostly as specs or partial components and should not be presented as an autonomous closing process.",
+      system: {
+        eyebrow: "03 · Architecture & deal pipeline",
+        title: "Twelve infrastructure bricks mapped to concrete transaction risks.",
+        lead: "Click any component to inspect its technical stack, M&A rationale, and connected stages across the 12-stage pre-mandate to post-IM architecture.",
       },
       control: {
-        eyebrow: "Human control",
-        title: "The central guardrail: no external output without review.",
-        lead:
-          "The cockpit is what makes the system operable. Agents prepare; the banker approves, edits or rejects. The correction then becomes durable signal for the relevant module.",
+        eyebrow: "04 · Human-in-the-loop control plane",
+        title: "No Send Ever: every agent output stops in the banker review queue.",
+        lead: "Agents prepare restatements, buyer shortlists and IM drafts; the banker arbitrates every item in the cockpit. Click any of the 4 queued mandates below to inspect its source citations.",
         steps: [
-          { title: "Agent produces", body: "analysis, draft, restatement or recommendation" },
-          { title: "Output enters queue", body: "artifact visible in the Analyst cockpit" },
-          { title: "Banker decides", body: "approve, edit, reject; never auto-send" },
-          { title: "Correction is routed", body: "memory, skill or module backlog" },
+          { title: "Agent produces", body: "Structured restatement, comps range, buyer shortlist or draft" },
+          { title: "Queue gate", body: "Artifact lands in Analyst HITL tab with reliability tags" },
+          { title: "Banker decides", body: "Approve, edit or reject; external sending stays 100% manual" },
+          { title: "Feedback compounds", body: "Overrides update MEMORY and SKILL rules for the next deal" },
         ],
       },
-      proof: {
-        eyebrow: "Example deliverable",
-        title: "Project Atlas shows the intent; it should not hide the POC limits.",
-        lead:
-          "Atlas is synthetic and calibrated small-cap. It makes the desired output visible: public research, valuation, acquirers, industrial logic. It is not a substitute for production proof on a real mandate.",
-        caveat:
-          "Important point: recent pitch audits show the chain can still produce a non-send document. The right lesson is not to polish the PDF, but to block export when quality gates fail.",
-      },
-      limits: {
-        eyebrow: "Current limits",
-        title: "The POC is useful to understand the system. It is not yet a sellable M&A product as-is.",
-        lead:
-          "That is exactly why this portfolio exists: to show the structuring work, not to pretend the system already replaced a deal team.",
-        items: [
-          { title: "Deliverable quality", body: "Some generated pitches do not meet banking standards. Source, buyer and valuation gates need to block earlier." },
-          { title: "Buyer list", body: "The database is real, but a client-grade buyer list still requires supervision on capacity, acquisition rationale and sector relevance." },
-          { title: "Valuation", body: "The multi-method architecture exists; robust proof on real deals remains partial." },
-          { title: "Downstream modules", body: "IM, email intelligence and post-IM should not be described as fully productized." },
-        ],
+      execution: {
+        eyebrow: "05 · Valuation, deliverables & deal rigor",
+        title: "Three valuation branches, formulaic outputs, grounded in closed-deal standards.",
+        lead: "Transaction comps anchor the range, adjusted trading comps cross-check it, and reverse LBO sets the financial-sponsor ceiling. The banker keeps full weighting judgment.",
+        caveatTitle: "R&D discipline on Project Atlas",
+        caveatBody:
+          "Project Atlas is a synthetic French small-cap industrial case rendered via HTML -> Playwright PDF (pitch_atlas.pdf). R&D audits confirmed that blocking export whenever source coverage or buyer rationale falls below threshold is more valuable than polishing weak slides.",
       },
       contact: {
-        eyebrow: "Contact",
-        title: "Discuss the project, French small-cap M&A, or an opportunity.",
-        lead:
-          "I am applying to M&A roles and can discuss both the deal logic and the product structuring work behind Epoch Associés.",
-        email: "Email",
-        linkedin: "LinkedIn",
-        pdf: "Presentation PDF",
-        decisions: "Technical decisions",
-        operatorLink: "See operator page",
-        bankerLink: "See M&A page",
+        eyebrow: "06 · Contact & technical artifacts",
+        title: "Discuss M&A execution, Corporate Development or agentic AI workflows.",
+        lead: "Available for senior M&A / Corporate Development discussions, advisory scopes, or technical deep dives into architecture decisions and evaluation benchmarks.",
+        email: "Email (julien@jbouix.com)",
+        linkedin: "LinkedIn Profile",
+        github: "GitHub Repositories",
+        pdf: "Executive Technical Brief (4-page PDF)",
+        decisions: "Architecture Decisions Log (DEC-001..007)",
+        entityStudy: "Entity Resolution Case Study",
+        switchLabel: "Switch to Operator & Advisory view",
+      },
+    },
+    fr: {
+      nav: [
+        { id: "compare", label: "Comparatif" },
+        { id: "evals", label: "Evals" },
+        { id: "system", label: "Système" },
+        { id: "control", label: "HITL" },
+        { id: "execution", label: "Valo & Deals" },
+        { id: "contact", label: "Contact" },
+      ],
+      hero: {
+        eyebrow: "Julien Bouix · M&A Tech & Systèmes Agentiques",
+        title: "Quatre ans de M&A Tech. Un système multi-agents audité pour l'exécution.",
+        lead: "Ancien M&A Associate (Global Technology Group) chez Lincoln International (10+ mandats, >1 Md€ EV, 5 transactions closées). De janvier à août 2026, j'ai piloté le programme R&D Epoch Associés pour structurer l'exécution M&A small-cap en extraction financière déterministe, RAG hybride et portes de contrôle HITL. Depuis août 2026, j'accompagne comme Consultant Indépendant IA & Stratégie un groupe européen de conseil et d'ingénierie sur le cadrage confidentiel d'un système agentique M&A / CorpDev.",
+        note: "Pensé pour les équipes M&A, Private Equity et Corporate Development : chaque benchmark, garde-fou et livrable respecte l'exigence bancaire (zéro chiffre inventé, cloisonnement strict par mandat).",
+        primary: "Explorer le système",
+        primaryHref: "#compare",
+        secondary: "Vue Opérateur & Conseil",
+      },
+      facts: [
+        {
+          label: "Track Record M&A",
+          value: ">1 Md€ EV",
+          detail: "10+ mandats tech chez Lincoln International, 5 deals closés",
+        },
+        {
+          label: "Mission actuelle",
+          value: "Août 2026+",
+          detail: "Consultant Indépendant IA & Stratégie (groupe européen d'ingénierie)",
+        },
+        {
+          label: "R&D Epoch Associés",
+          value: "Janv.-Août 2026",
+          detail: "Programme R&D conclu : 12 étapes métier + 2 couches de contrôle",
+        },
+        {
+          label: "Data & Évals",
+          value: "7M · 0 % err",
+          detail: "Base 7M acquéreurs, cascade 0,002 $/entité, 0 % SIREN halluciné",
+        },
+      ],
+      compare: {
+        eyebrow: "01 · Exigence d'exécution",
+        title: "Un prompt LLM naïf échoue au standard M&A. Un système typé et sourcé tient la charge.",
+        lead: "Les workflows conversationnels cassent sur les chiffres comptables, les identifiants légaux et les versions de dataroom. Comparez trois cas réels d'exécution.",
+      },
+      evals: {
+        eyebrow: "02 · Benchmarks & garde-fous",
+        title: "Économie unitaire mesurée, rappel numérique exact et quatre blocages volontaires.",
+        lead: "La fiabilité financière s'obtient par l'architecture (schémas, recherche hybride, décodage contraint), pas par la formulation d'un prompt. Voici les métriques mesurées et le bilan R&D à clôture.",
+      },
+      system: {
+        eyebrow: "03 · Architecture & pipeline dossier",
+        title: "Douze briques techniques adossées à des risques concrets de transaction.",
+        lead: "Cliquez sur une brique pour ouvrir son détail technique, son rôle M&A et les modules reliés sur les 12 étapes du pré-mandat au post-IM.",
+      },
+      control: {
+        eyebrow: "04 · Cockpit de contrôle HITL",
+        title: "No Send Ever : chaque sortie d'agent s'arrête dans la file de revue banquier.",
+        lead: "Les agents préparent retraitements, short-lists acquéreurs et brouillons d'IM ; le banquier arbitre chaque élément. Cliquez sur l'un des 4 dossiers ci-dessous pour inspecter ses sources.",
+        steps: [
+          { title: "L'agent prépare", body: "Retraitement structuré, fourchette de comps, short-list ou brouillon" },
+          { title: "Entrée en file HITL", body: "L'artefact arrive dans l'onglet Analyste avec tags de fiabilité" },
+          { title: "Le banquier tranche", body: "Approuver, modifier ou rejeter ; l'envoi reste 100 % manuel" },
+          { title: "La mémoire capitalise", body: "Chaque arbitrage enrichit MEMORY et SKILL pour le dossier suivant" },
+        ],
+      },
+      execution: {
+        eyebrow: "05 · Valorisation, livrables & rigueur deal",
+        title: "Trois méthodes de valorisation, sorties formulées et standard de deals closés.",
+        lead: "Les comparables transactionnels ancrent la fourchette, les comparables boursiers ajustés la contrôlent et le reverse LBO borne le prix acquéreur PE. Le banquier garde l'arbitrage final.",
+        caveatTitle: "Discipline R&D sur Projet Atlas",
+        caveatBody:
+          "Projet Atlas est un cas industriel small-cap synthétique rendu via HTML -> Playwright PDF (pitch_atlas.pdf). Les audits R&D ont confirmé qu'il vaut mieux bloquer l'export lorsque les sources ou la logique acquéreur sont insuffisantes plutôt que polir un document fragile.",
+      },
+      contact: {
+        eyebrow: "06 · Contact & documentation technique",
+        title: "Échanger sur le M&A, le Corporate Development ou les systèmes agentiques.",
+        lead: "Disponible pour discuter d'opportunités M&A / CorpDev, de missions de cadrage IA ou parcourir en détail l'architecture et les évaluations.",
+        email: "Email (julien@jbouix.com)",
+        linkedin: "Profil LinkedIn",
+        github: "Dépôts GitHub",
+        pdf: "Brief Technique Exécutif (PDF 4 pages)",
+        decisions: "Journal des décisions (DEC-001..007)",
+        entityStudy: "Étude de cas Entity Resolution",
+        switchLabel: "Basculer vers la vue Opérateur & Conseil",
       },
     },
   },
   operator: {
-    fr: {
-      nav: [
-        { id: "problem", label: "Défi" },
-        { id: "built", label: "Système" },
-        { id: "architecture", label: "Architecture" },
-        { id: "pipeline", label: "Exécution" },
-        { id: "control", label: "Contrôle" },
-        { id: "valuation", label: "Méthode" },
-        { id: "proof", label: "Preuve" },
-        { id: "limits", label: "Limites" },
-        { id: "contact", label: "Contact" },
-      ],
-      hero: {
-        eyebrow: "Portfolio opérateur",
-        title: "Epoch Associés : tester l'automatisation d'un processus expert.",
-        lead:
-          "Epoch Associés est le projet sur lequel nous avons travaillé pour formaliser une partie de l'exécution M&A small-cap. Les POC n'ont pas encore livré la qualité finale attendue, mais ils montrent le travail produit : décomposer un processus tacite, écrire les contrats, construire les boucles de validation et identifier les vrais points de rupture.",
-        note:
-          "Lecture opérateur : ce projet démontre ma capacité à structurer un problème dense, aligner métier et technique, et garder une ligne honnête entre preuve, dette et promesse.",
-        primary: "Voir la structure",
-        secondary: "Page M&A",
-      },
-      facts: [
-        { label: "Problème", value: "processus expert", detail: "beaucoup de savoir tacite, peu de processus écrit" },
-        { label: "Travail", value: "décomposition", detail: "modules, entrées/sorties, statuts, garde-fous, feedback" },
-        { label: "Contraintes", value: "qualité + vérité", detail: "pas de chiffre inventé, pas de sortie sans validation" },
-        { label: "Résultat", value: "Projet en pause", detail: "utile, imparfait, riche en apprentissages" },
-      ],
-      problem: {
-        eyebrow: "Défi produit",
-        title: "Le sujet n'était pas de coder vite. Il fallait d'abord rendre le métier explicite.",
-        lead:
-          "L'exécution M&A repose sur des centaines de micro-décisions : quoi demander, quoi croire, quoi ignorer, quoi escalader, quoi envoyer. Cette discipline protège le closing : préparation, recherche acquéreurs, structuration et validation humaine. Sans décomposition, l'IA produit du texte. Avec décomposition, on peut commencer à produire un système.",
-        cards: [
-          { title: "Tacite → explicite", body: "Transformer des gestes métier en entrées, sorties, critères de qualité et points de validation." },
-          { title: "Production → contrôle", body: "Ne pas seulement générer un livrable, mais savoir quand il doit être bloqué." },
-          { title: "Feedback → mémoire", body: "Faire en sorte qu'une correction banquier devienne un signal durable, pas une retouche ponctuelle." },
-        ],
-      },
-      built: {
-        eyebrow: "Système construit",
-        title: "La valeur du projet est dans la structure autant que dans les livrables.",
-        lead:
-          "Même quand un livrable final n'atteint pas le niveau attendu, le système révèle les interfaces à construire : sources, garde-fous, files HITL, livrables, statuts et décisions d'architecture.",
-        cards: [
-          { label: "Périmètre", value: "12+2", body: "Découpage d'un processus sell-side en 12 étapes et 2 couches transversales." },
-          { label: "Data", value: "500K+7M fiches", body: "Prospects et acquéreurs pour rendre les modules moins dépendants d'une conversation." },
-          { label: "Contrôle", value: "HITL", body: "File de revue, décision humaine, correction routée vers le système." },
-          { label: "Fiabilité", value: "garde-fous", body: "Le système doit apprendre à refuser la sortie, pas seulement à produire." },
-        ],
-      },
-      architecture: {
-        eyebrow: "Architecture",
-        title: "Les choix techniques suivent les risques métier.",
-        lead:
-          "Isolation par dossier, traçabilité des sources, RAG hybride, rendu HTML, cockpit de validation : chaque choix correspond à une contrainte opérationnelle, pas à une préférence de stack.",
-      },
-      pipeline: {
-        eyebrow: "Exécution",
-        title: "Le chantier a surtout clarifié où le système casse.",
-        lead:
-          "C'est un résultat important : distinguer ce qui tourne, ce qui est en test, ce qui relève de la spécification et ce qui doit être bloqué avant de toucher un client.",
-      },
-      control: {
-        eyebrow: "Contrôle",
-        title: "La boucle HITL est le produit, pas une annexe.",
-        lead:
-          "Un système d'exécution expert n'est pas seulement un pipeline. C'est un mécanisme pour capter les corrections, les router au bon endroit et améliorer le dossier suivant.",
-        steps: [
-          { title: "Production", body: "un module génère un artefact" },
-          { title: "Validation", body: "un humain tranche dans le cockpit" },
-          { title: "Routage", body: "la correction rejoint mémoire, règle métier ou backlog" },
-          { title: "Amélioration", body: "le prochain run hérite du signal" },
-        ],
-      },
-      proof: {
-        eyebrow: "Preuve par l'échec utile",
-        title: "Un POC imparfait peut être très informatif s'il révèle les bons garde-fous.",
-        lead:
-          "Les audits récents ont montré que générer un document ne suffit pas. Il faut une mécanique de refus : sources insuffisantes, liste acquéreurs faible, valorisation incomplète, formulation générique.",
-        caveat:
-          "C'est aussi le point de ce portfolio : montrer comment je raisonne sur un système complexe quand la première version ne livre pas la qualité attendue.",
-      },
-      limits: {
-        eyebrow: "Limites",
-        title: "Ce que je ne veux pas sur-vendre.",
-        lead:
-          "Le projet est un socle sérieux, pas un produit final. La valeur pour un recruteur est dans la clarté du diagnostic, la structuration et la capacité à apprendre vite.",
-        items: [
-          { title: "Qualité finale", body: "Le niveau bancaire n'est pas constant. Les garde-fous doivent devenir plus stricts." },
-          { title: "Coordination modules", body: "Les contrats entre modules restent à durcir pour éviter les livrables incohérents." },
-          { title: "Expérience utilisateur", body: "Le cockpit existe, mais la preuve live complète reste partielle." },
-          { title: "Priorisation", body: "Le prochain chantier serait moins de génération, plus de blocage qualité et d'observabilité." },
-        ],
-      },
-      contact: {
-        eyebrow: "Contact",
-        title: "Discuter produit, opérations ou M&A.",
-        lead:
-          "Je peux détailler la méthode de décomposition, les décisions, les erreurs et les apprentissages du projet Epoch Associés.",
-        email: "Email",
-        linkedin: "LinkedIn",
-        pdf: "PDF de présentation",
-        decisions: "Décisions techniques",
-        operatorLink: "Voir la page opérateur",
-        bankerLink: "Voir la page M&A",
-      },
-    },
     en: {
       nav: [
-        { id: "problem", label: "Challenge" },
-        { id: "built", label: "System" },
-        { id: "architecture", label: "Architecture" },
-        { id: "pipeline", label: "Delivery" },
+        { id: "advisory", label: "Advisory" },
+        { id: "compare", label: "Compare" },
+        { id: "evals", label: "Evals" },
+        { id: "system", label: "System" },
         { id: "control", label: "Control" },
-        { id: "valuation", label: "Method" },
-        { id: "proof", label: "Proof" },
-        { id: "limits", label: "Limits" },
         { id: "contact", label: "Contact" },
       ],
       hero: {
-        eyebrow: "Operator portfolio",
-        title: "Epoch Associés: testing automation on an expert process.",
-        lead:
-          "Epoch Associés is the project where we worked on formalizing part of French small-cap M&A execution. The POCs do not yet deliver the expected final quality, but they show the product work: decomposing a tacit process, writing contracts, building validation loops and identifying real failure points.",
-        note:
-          "Operator reading: this project demonstrates my ability to structure a dense problem, align domain and technical work, and keep a clear line between proof, debt and promise.",
-        primary: "See the structure",
-        secondary: "M&A page",
+        eyebrow: "Julien Bouix · Independent AI & Strategy Consultant",
+        title: "Turning tacit domain expertise into audited agentic workflows.",
+        lead: "Combining 4+ years of M&A and Private Equity execution (Lincoln International, Sagard) with hands-on multi-agent system design. Since Aug. 2026, I advise a European engineering & consulting group on scoping a confidential multi-module agentic M&A / Corporate Development workflow system, building directly on the Epoch Associes R&D program concluded in Aug. 2026.",
+        note: "Designed for Chief of Staff, Strategy & Ops and AI Deployment leaders: how to move from ad-hoc prompts to typed contracts, evaluation benchmarks, unit economics and human-in-the-loop governance.",
+        primary: "See Advisory & Ops",
+        primaryHref: "#advisory",
+        secondary: "M&A Execution view",
       },
       facts: [
-        { label: "Problem", value: "expert process", detail: "much tacit knowledge, little written process" },
-        { label: "Work", value: "decomposition", detail: "modules, I/O, statuses, gates, feedback" },
-        { label: "Constraints", value: "quality + truth", detail: "no invented figures, no unreviewed output" },
-        { label: "Result", value: "Project on hold", detail: "useful, imperfect, rich in learnings" },
+        {
+          label: "Current Mandate",
+          value: "Aug. 2026+",
+          detail: "Scoping confidential agentic M&A/CorpDev system (European group)",
+        },
+        {
+          label: "System Scope",
+          value: "12 + 2 modules",
+          detail: "Pydantic I/O contracts, hybrid RAG, Langfuse traces, HITL cockpit",
+        },
+        {
+          label: "Unit Economics",
+          value: "99.6% cut",
+          detail: "$0.002 vs $0.50 per entity via Postgres + local Qwen 32B cascade",
+        },
+        {
+          label: "Governance",
+          value: "4 refusal gates",
+          detail: "No Send Ever, citation lock, 3x circuit breaker, low-confidence halt",
+        },
       ],
-      problem: {
-        eyebrow: "Product challenge",
-        title: "The task was not to code fast. It was to make the craft explicit first.",
-        lead:
-          "M&A execution involves hundreds of micro-decisions: what to ask, what to trust, what to ignore, what to escalate, what to send. That discipline protects closing: preparation, buyer work, structure and human validation. Without decomposition, AI produces text. With decomposition, you can start building a system.",
+      advisory: {
+        eyebrow: "01 · Independent AI & Strategy Advisory (Aug. 2026 - Present)",
+        title: "Scoping a multi-module agentic M&A & CorpDev system for a European engineering & consulting group.",
+        lead: "Confidential advisory engagement translating R&D lessons into an enterprise deployment blueprint: aligning M&A/CorpDev leadership, IT security, data engineering and evaluation gates before writing production code.",
         cards: [
-          { title: "Tacit → explicit", body: "Turn domain gestures into inputs, outputs, quality criteria and validation points." },
-          { title: "Production → control", body: "Do not only generate a deliverable; know when it must be blocked." },
-          { title: "Feedback → memory", body: "Make a banker correction durable signal, not a one-off edit." },
+          {
+            tag: "Scope 01 · Workflow Architecture",
+            title: "Multi-module CorpDev blueprint",
+            body: "Decomposing target origination, financial extraction, synergy screening and IC memo drafting into discrete modules with clear inputs, outputs and sign-off owners.",
+          },
+          {
+            tag: "Scope 02 · Make vs Buy & Stack",
+            title: "Sovereign data & model routing",
+            body: "Evaluating deterministic parsers, hybrid Qdrant/Postgres retrieval, local vs frontier LLM routing and strict mandate compartmentalization under European enterprise constraints.",
+          },
+          {
+            tag: "Scope 03 · Evals & Governance",
+            title: "Production evals before rollout",
+            body: "Defining golden test sets, citation coverage thresholds, refusal mechanics and HITL adoption KPIs so teams measure accuracy and time saved from week one.",
+          },
         ],
       },
-      built: {
-        eyebrow: "System built",
-        title: "The value is in the structure as much as the outputs.",
-        lead:
-          "Even when a final deliverable falls short, the system reveals the interfaces to build: sources, gates, HITL queues, artifacts, statuses and decisions.",
-        cards: [
-          { label: "Scope", value: "12+2", body: "A sell-side process decomposed into 12 stages and 2 cross-cutting layers." },
-          { label: "Data", value: "500K+7M records", body: "Prospects and buyer DB to move beyond conversation-only context." },
-          { label: "Control", value: "HITL", body: "Review queue, human decision, correction routed back to the system." },
-          { label: "Truth", value: "gates", body: "The system must learn to refuse output, not only produce it." },
-        ],
+      compare: {
+        eyebrow: "02 · Prompt vs Production System",
+        title: "Why enterprise AI deployments stall at demos, and how typed contracts fix them.",
+        lead: "Inspect three real workflows comparing naive frontier prompting against Pydantic contracts, source coordinates, HITL gates and measured time compression.",
       },
-      architecture: {
-        eyebrow: "Architecture",
-        title: "Technical choices follow business risks.",
-        lead:
-          "Deal isolation, source lineage, hybrid RAG, HTML rendering, review cockpit: each choice maps to an operational constraint, not stack preference.",
+      evals: {
+        eyebrow: "03 · Production Evals & Unit Economics",
+        title: "Cost cascades, retrieval precision and structural refusal gates.",
+        lead: "High-volume agentic systems survive on architecture, not prompt tuning: deterministic tiers first, local 32B models second, frontier APIs only on <2% edge cases.",
       },
-      pipeline: {
-        eyebrow: "Delivery",
-        title: "The project mostly clarified where the system breaks.",
-        lead:
-          "That is a useful result: separate what runs, what is in test, what is specification, and what must be blocked before a client sees it.",
+      system: {
+        eyebrow: "04 · System Architecture & Orchestration",
+        title: "Explicit Python pipelines for linear work, LangGraph only where multi-week state matters.",
+        lead: "Every infrastructure brick maps to an operational failure mode. Click any component to inspect its technical specs and dependent stages.",
       },
       control: {
-        eyebrow: "Control",
-        title: "The HITL loop is the product, not an appendix.",
-        lead:
-          "An expert execution system is not only a pipeline. It is a mechanism to capture corrections, route them to the right place and make the next file better.",
+        eyebrow: "05 · HITL Control Plane & Operating Discipline",
+        title: "The human review queue is the operating system, not an afterthought.",
+        lead: "Capturing domain-expert overrides turns every correction into reusable system memory. Click across all 4 live queue items below to test the review surface.",
         steps: [
-          { title: "Production", body: "a module generates an artifact" },
-          { title: "Validation", body: "a human decides in the cockpit" },
-          { title: "Routing", body: "the correction reaches memory, skill or backlog" },
-          { title: "Improvement", body: "the next run inherits the signal" },
-        ],
-      },
-      proof: {
-        eyebrow: "Proof through useful failure",
-        title: "An imperfect POC can be informative if it reveals the right gates.",
-        lead:
-          "Recent audits showed that generating a document is not enough. The system needs refusal mechanics: insufficient sources, weak buyer list, incomplete valuation, generic wording.",
-        caveat:
-          "This is also the point of the portfolio: show how I reason about a complex system when the first version does not deliver the expected quality.",
-      },
-      limits: {
-        eyebrow: "Limits",
-        title: "What I do not want to over-sell.",
-        lead:
-          "The project is a serious foundation, not a final product. The value for a recruiter is in diagnosis, structuring and learning speed.",
-        items: [
-          { title: "Final quality", body: "Banker-grade quality is not consistent. Gates need to become stricter." },
-          { title: "Module coordination", body: "Inter-module contracts must be hardened to avoid incoherent outputs." },
-          { title: "User experience", body: "The cockpit exists, but full live proof remains partial." },
-          { title: "Prioritization", body: "The next wave should be less generation, more quality blocking and observability." },
+          { title: "Deterministic first", body: "Extract tables and IDs with code before invoking any LLM" },
+          { title: "Review queue", body: "Route every draft with source lineage and reliability tags" },
+          { title: "Human sign-off", body: "Approve, edit or block; zero autonomous external action" },
+          { title: "Compounding evals", body: "Log overrides to harden rules, prompts and regression suites" },
         ],
       },
       contact: {
-        eyebrow: "Contact",
-        title: "Discuss product, operations or M&A.",
-        lead:
-          "I can walk through the decomposition method, decisions, mistakes and learnings from Epoch Associés.",
-        email: "Email",
-        linkedin: "LinkedIn",
-        pdf: "Presentation PDF",
-        decisions: "Technical decisions",
-        operatorLink: "See operator page",
-        bankerLink: "See M&A page",
+        eyebrow: "06 · Contact & Technical Artifacts",
+        title: "Discuss Chief of Staff, Strategy & Ops or AI Deployment mandates.",
+        lead: "Happy to walk through the scoping methodology, architecture trade-offs, evaluation harnesses and lessons from deploying agentic workflows on expert processes.",
+        email: "Email (julien@jbouix.com)",
+        linkedin: "LinkedIn Profile",
+        github: "GitHub Repositories",
+        pdf: "Executive Technical Brief (4-page PDF)",
+        decisions: "Architecture Decisions Log (DEC-001..007)",
+        entityStudy: "Entity Resolution Case Study",
+        switchLabel: "Switch to M&A Execution view",
+      },
+    },
+    fr: {
+      nav: [
+        { id: "advisory", label: "Conseil IA" },
+        { id: "compare", label: "Comparatif" },
+        { id: "evals", label: "Évals" },
+        { id: "system", label: "Système" },
+        { id: "control", label: "Contrôle" },
+        { id: "contact", label: "Contact" },
+      ],
+      hero: {
+        eyebrow: "Julien Bouix · Consultant Indépendant IA & Stratégie",
+        title: "Transformer un savoir métier tacite en workflows agentiques audités.",
+        lead: "4+ ans d'exécution M&A et Private Equity (Lincoln International, Sagard) alliés à l'architecture pratique de systèmes multi-agents. Depuis août 2026, j'accompagne un groupe européen de conseil et d'ingénierie sur le cadrage confidentiel d'un système agentique M&A / Corporate Development multi-modules, en capitalisant sur le programme R&D Epoch Associés conclu en août 2026.",
+        note: "Pensé pour les rôles Chief of Staff, Strategy & Ops et AI Deployment : passer de prompts isolés à des contrats typés, des benchmarks d'évaluation, une économie unitaire maîtrisée et une gouvernance HITL.",
+        primary: "Voir le conseil & ops",
+        primaryHref: "#advisory",
+        secondary: "Vue Exécution M&A",
+      },
+      facts: [
+        {
+          label: "Mission en cours",
+          value: "Août 2026+",
+          detail: "Cadrage système agentique M&A/CorpDev (groupe européen d'ingénierie)",
+        },
+        {
+          label: "Périmètre système",
+          value: "12 + 2 modules",
+          detail: "Contrats Pydantic, RAG hybride, traces Langfuse, cockpit HITL",
+        },
+        {
+          label: "Économie unitaire",
+          value: "-99,6 % coût",
+          detail: "0,002 $ vs 0,50 $/entité via cascade Postgres + Qwen 32B local",
+        },
+        {
+          label: "Gouvernance",
+          value: "4 blocages",
+          detail: "No Send Ever, citation obligatoire, circuit breaker 3x, refus basse confiance",
+        },
+      ],
+      advisory: {
+        eyebrow: "01 · Conseil Indépendant IA & Stratégie (Août 2026 - Présent)",
+        title: "Cadrage d'un système agentique M&A / CorpDev multi-modules pour un groupe européen de conseil et d'ingénierie.",
+        lead: "Mission confidentielle traduisant les acquis R&D en feuille de route entreprise : aligner la direction M&A/CorpDev, la sécurité IT, l'ingénierie data et les jeux d'évaluation avant le passage en production.",
+        cards: [
+          {
+            tag: "Volet 01 · Architecture Workflow",
+            title: "Blueprint CorpDev multi-modules",
+            body: "Découpage du screening de cibles, de l'extraction financière, de l'analyse de synergies et des mémos IC en modules indépendants avec responsables de validation.",
+          },
+          {
+            tag: "Volet 02 · Make vs Buy & Stack",
+            title: "Données souveraines et routage modèles",
+            body: "Arbitrage entre parseurs déterministes, recherche hybride Qdrant/Postgres, inférence locale vs frontier et cloisonnement strict des dossiers sous contraintes groupe européen.",
+          },
+          {
+            tag: "Volet 03 · Évals & Gouvernance",
+            title: "Évaluations en production dès le jour 1",
+            body: "Définition de jeux de référence, seuils de couverture de citations, règles de refus et KPIs d'adoption HITL pour piloter qualité et gains de temps.",
+          },
+        ],
+      },
+      compare: {
+        eyebrow: "02 · Prompt vs Système en production",
+        title: "Pourquoi les démos IA plafonnent, et comment les contrats typés débloquent l'usage.",
+        lead: "Comparez trois cas réels entre prompt naïf et pipeline agentique audité : contrat Pydantic, citation exacte, porte HITL et gain de temps mesuré.",
+      },
+      evals: {
+        eyebrow: "03 · Évaluations & économie unitaire",
+        title: "Cascades de coûts, précision du retrieval et blocages structurels.",
+        lead: "Un système agentique à fort volume tient par son architecture : déterministe d'abord, modèle 32B local ensuite, API frontier uniquement sur moins de 2 % de cas ambigus.",
+      },
+      system: {
+        eyebrow: "04 · Architecture & orchestration",
+        title: "Pipelines Python explicites pour les flux linéaires, LangGraph uniquement pour l'état multi-semaines.",
+        lead: "Chaque brique technique répond à un risque opérationnel précis. Cliquez sur un composant pour inspecter ses spécifications et modules reliés.",
+      },
+      control: {
+        eyebrow: "05 · Surface de contrôle HITL & discipline ops",
+        title: "La file de validation humaine est le coeur du produit, pas une annexe.",
+        lead: "Capter les corrections métier transforme chaque arbitrage en mémoire réutilisable. Cliquez sur les 4 dossiers de la file ci-dessous pour tester l'interface de revue.",
+        steps: [
+          { title: "Déterministe d'abord", body: "Extraire chiffres et identifiants par code avant tout LLM" },
+          { title: "File de revue", body: "Soumettre chaque sortie avec provenance et niveau de fiabilité" },
+          { title: "Arbitrage humain", body: "Approuver, éditer ou bloquer ; zéro envoi autonome" },
+          { title: "Évals capitalisées", body: "Enregistrer les écarts pour durcir règles et tests de régression" },
+        ],
+      },
+      contact: {
+        eyebrow: "06 · Contact & documentation technique",
+        title: "Échanger sur des rôles Chief of Staff, Strategy & Ops ou AI Deployment.",
+        lead: "Disponible pour détailler la méthode de cadrage, les arbitrages d'architecture, les bancs d'évaluation et le déploiement d'agents en environnement exigeant.",
+        email: "Email (julien@jbouix.com)",
+        linkedin: "Profil LinkedIn",
+        github: "Dépôts GitHub",
+        pdf: "Brief Technique Exécutif (PDF 4 pages)",
+        decisions: "Journal des décisions (DEC-001..007)",
+        entityStudy: "Étude de cas Entity Resolution",
+        switchLabel: "Basculer vers la vue Exécution M&A",
       },
     },
   },
@@ -778,12 +921,12 @@ export function PageContent({ audience = "banker" }: PageContentProps) {
                   <p className={styles.heroLead}>{t.hero.lead}</p>
                   <p className={styles.heroNote}>{t.hero.note}</p>
                   <div className={styles.heroActions}>
-                    <a href="#architecture">{t.hero.primary}</a>
+                    <a href={t.hero.primaryHref}>{t.hero.primary}</a>
                     <a href="/portfolio/portfolio-technique-epoch.pdf" download>
                       {t.contact.pdf}
                     </a>
                     <Link href={isOperator ? "/" : "/operator"}>
-                      {isOperator ? t.contact.bankerLink : t.hero.secondary}
+                      {t.hero.secondary}
                     </Link>
                   </div>
                 </div>
@@ -798,115 +941,125 @@ export function PageContent({ audience = "banker" }: PageContentProps) {
                 </div>
               </div>
             </Reveal>
+
+            <Reveal delay={80}>
+              <CareerStrip lang={lang} />
+            </Reveal>
           </div>
         </section>
 
-        <section className={styles.section} id="problem">
-          <div className={styles.container}>
-            <Reveal>
-              <div className={styles.sectionHeader}>
-                <p className={styles.eyebrow}>{t.problem.eyebrow}</p>
-                <h2 className={styles.sectionTitle}>{t.problem.title}</h2>
-                <p className={styles.sectionLead}>{t.problem.lead}</p>
-              </div>
-            </Reveal>
-            <Reveal delay={80}>
-              <div className={styles.cardGrid}>
-                {t.problem.cards.map((card) => (
-                  <article key={card.title} className={styles.textCard}>
-                    <h3>{card.title}</h3>
-                    <p>{card.body}</p>
-                  </article>
-                ))}
-              </div>
-            </Reveal>
-            {t.method && (
-              <Reveal delay={140}>
-                <div className={styles.methodPanel}>
-                  <div className={styles.methodHeader}>
-                    <p className={styles.eyebrow}>{t.method.eyebrow}</p>
-                    <h3>{t.method.title}</h3>
-                    <p>{t.method.lead}</p>
-                  </div>
-                  <div className={styles.methodGrid}>
-                    {t.method.cards.map((card) => (
-                      <article key={card.title} className={styles.methodCard}>
-                        <h4>{card.title}</h4>
-                        <p>{card.body}</p>
-                      </article>
-                    ))}
-                  </div>
+        {isOperator && t.advisory && (
+          <section className={`${styles.section} ${styles.band}`} id="advisory">
+            <div className={styles.container}>
+              <Reveal>
+                <div className={styles.sectionHeader}>
+                  <p className={styles.eyebrow}>{t.advisory.eyebrow}</p>
+                  <h2 className={styles.sectionTitle}>{t.advisory.title}</h2>
+                  <p className={styles.sectionLead}>{t.advisory.lead}</p>
                 </div>
               </Reveal>
-            )}
-            <Reveal delay={180}>
-              <ExecutionBlueprint lang={lang} audience={audience} />
+              <Reveal delay={80}>
+                <div className={styles.advisoryGrid}>
+                  {t.advisory.cards.map((card) => (
+                    <article key={card.title} className={styles.advisoryCard}>
+                      <span className={styles.advisoryTag}>{card.tag}</span>
+                      <h3>{card.title}</h3>
+                      <p>{card.body}</p>
+                    </article>
+                  ))}
+                </div>
+              </Reveal>
+              <Reveal delay={140}>
+                <ExecutionBlueprint lang={lang} />
+              </Reveal>
+            </div>
+          </section>
+        )}
+
+        <section
+          className={`${styles.section} ${!isOperator ? styles.band : ""}`}
+          id="compare"
+        >
+          <div className={styles.container}>
+            <Reveal>
+              <div className={styles.sectionHeader}>
+                <p className={styles.eyebrow}>{t.compare.eyebrow}</p>
+                <h2 className={styles.sectionTitle}>{t.compare.title}</h2>
+                <p className={styles.sectionLead}>{t.compare.lead}</p>
+              </div>
+            </Reveal>
+            <Reveal delay={80}>
+              <WorkflowCompare lang={lang} />
             </Reveal>
           </div>
         </section>
 
-        <section className={`${styles.section} ${styles.band}`} id="built">
+        <section
+          className={`${styles.section} ${isOperator ? styles.band : ""}`}
+          id="evals"
+        >
           <div className={styles.container}>
             <Reveal>
               <div className={styles.sectionHeader}>
-                <p className={styles.eyebrow}>{t.built.eyebrow}</p>
-                <h2 className={styles.sectionTitle}>{t.built.title}</h2>
-                <p className={styles.sectionLead}>{t.built.lead}</p>
+                <p className={styles.eyebrow}>{t.evals.eyebrow}</p>
+                <h2 className={styles.sectionTitle}>{t.evals.title}</h2>
+                <p className={styles.sectionLead}>{t.evals.lead}</p>
               </div>
             </Reveal>
             <Reveal delay={80}>
-              <div className={styles.metricGrid}>
-                {t.built.cards.map((card) => (
-                  <article key={card.label} className={styles.metricCard}>
-                    <span>{card.label}</span>
-                    <strong>{card.value}</strong>
-                    <p>{card.body}</p>
-                  </article>
-                ))}
-              </div>
+              <EvalsBenchmark lang={lang} />
             </Reveal>
             <Reveal delay={140}>
               <div className={styles.statusWrap}>
-                <POCStatus stages={c.pipelineStages} crossCutting={c.crossCuttingLayers} lang={lang} />
+                <POCStatus
+                  stages={c.pipelineStages}
+                  crossCutting={c.crossCuttingLayers}
+                  lang={lang}
+                />
               </div>
             </Reveal>
           </div>
         </section>
 
-        <section className={styles.section} id="architecture">
+        <section
+          className={`${styles.section} ${!isOperator ? styles.band : ""}`}
+          id="system"
+        >
           <div className={styles.container}>
             <Reveal>
               <div className={styles.sectionHeader}>
-                <p className={styles.eyebrow}>{t.architecture.eyebrow}</p>
-                <h2 className={styles.sectionTitle}>{t.architecture.title}</h2>
-                <p className={styles.sectionLead}>{t.architecture.lead}</p>
+                <p className={styles.eyebrow}>{t.system.eyebrow}</p>
+                <h2 className={styles.sectionTitle}>{t.system.title}</h2>
+                <p className={styles.sectionLead}>{t.system.lead}</p>
               </div>
             </Reveal>
-            <Reveal delay={80}>
-              <ArchitectureExplorer nodes={c.infraNodes} guardrails={c.guardrails} modules={c.pipelineStages} lang={lang} />
-            </Reveal>
+            <div className={styles.systemStack}>
+              <Reveal delay={80}>
+                <ArchitectureExplorer
+                  nodes={c.infraNodes}
+                  guardrails={c.guardrails}
+                  modules={c.pipelineStages}
+                  lang={lang}
+                />
+              </Reveal>
+              <Reveal delay={120}>
+                <DeliveryMap
+                  stages={c.pipelineStages}
+                  crossCutting={c.crossCuttingLayers}
+                  lang={lang}
+                />
+              </Reveal>
+              <Reveal delay={150}>
+                <DealPipeline stages={c.pipelineStages} />
+              </Reveal>
+            </div>
           </div>
         </section>
 
-        <section className={styles.section} id="pipeline">
-          <div className={styles.container}>
-            <Reveal>
-              <div className={styles.sectionHeader}>
-                <p className={styles.eyebrow}>{t.pipeline.eyebrow}</p>
-                <h2 className={styles.sectionTitle}>{t.pipeline.title}</h2>
-                <p className={styles.sectionLead}>{t.pipeline.lead}</p>
-              </div>
-            </Reveal>
-            <Reveal delay={80}>
-              <DeliveryMap stages={c.pipelineStages} crossCutting={c.crossCuttingLayers} lang={lang} />
-            </Reveal>
-            <Reveal delay={140}>
-              <DealPipeline stages={c.pipelineStages} />
-            </Reveal>
-          </div>
-        </section>
-
-        <section className={`${styles.section} ${styles.band}`} id="control">
+        <section
+          className={`${styles.section} ${isOperator ? styles.band : ""}`}
+          id="control"
+        >
           <div className={styles.container}>
             <Reveal>
               <div className={styles.sectionHeader}>
@@ -931,70 +1084,36 @@ export function PageContent({ audience = "banker" }: PageContentProps) {
           </div>
         </section>
 
-        <section className={styles.section} id="valuation">
-          <div className={styles.container}>
-            <Reveal>
-              <div className={styles.sectionHeader}>
-                <p className={styles.eyebrow}>{lang === "fr" ? "Méthode de valorisation" : "Valuation method"}</p>
-                <h2 className={styles.sectionTitle}>
-                  {lang === "fr"
-                    ? "Trois méthodes prévues; le banquier garde l'arbitrage."
-                    : "Three intended methods; the banker keeps the judgment."}
-                </h2>
-                <p className={styles.sectionLead}>
-                  {lang === "fr"
-                    ? "La valorisation illustre la philosophie du projet: transactions comparables comme ancre, trading comparables comme contrôle, LBO comme test de prix. Le système calcule et trace; il ne conclut pas seul."
-                    : "Valuation illustrates the project philosophy: transaction comps as anchor, trading comps as control, LBO as price test. The system calculates and traces; it does not decide alone."}
-                </p>
+        {!isOperator && t.execution && (
+          <section className={`${styles.section} ${styles.band}`} id="execution">
+            <div className={styles.container}>
+              <Reveal>
+                <div className={styles.sectionHeader}>
+                  <p className={styles.eyebrow}>{t.execution.eyebrow}</p>
+                  <h2 className={styles.sectionTitle}>{t.execution.title}</h2>
+                  <p className={styles.sectionLead}>{t.execution.lead}</p>
+                </div>
+              </Reveal>
+              <div className={styles.executionStack}>
+                <Reveal delay={80}>
+                  <FootballField />
+                </Reveal>
+                <Reveal delay={120}>
+                  <div className={styles.proofGrid}>
+                    <PitchShowcase />
+                    <aside className={styles.caveatBox}>
+                      <h3>{t.execution.caveatTitle}</h3>
+                      <p>{t.execution.caveatBody}</p>
+                    </aside>
+                  </div>
+                </Reveal>
+                <Reveal delay={160}>
+                  <LincolnDealsStrip lang={lang} />
+                </Reveal>
               </div>
-            </Reveal>
-            <Reveal delay={80}><FootballField /></Reveal>
-          </div>
-        </section>
-
-        <section className={styles.section} id="proof">
-          <div className={styles.container}>
-            <Reveal>
-              <div className={styles.sectionHeader}>
-                <p className={styles.eyebrow}>{t.proof.eyebrow}</p>
-                <h2 className={styles.sectionTitle}>{t.proof.title}</h2>
-                <p className={styles.sectionLead}>{t.proof.lead}</p>
-              </div>
-            </Reveal>
-            <Reveal delay={80}>
-              <div className={styles.proofGrid}>
-                <PitchShowcase />
-                <aside className={styles.caveatBox}>
-                  <h3>{lang === "fr" ? "Lecture honnête" : "Honest reading"}</h3>
-                  <p>{t.proof.caveat}</p>
-                </aside>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        <section className={`${styles.section} ${styles.band}`} id="limits">
-          <div className={styles.container}>
-            <Reveal>
-              <div className={styles.sectionHeader}>
-                <p className={styles.eyebrow}>{t.limits.eyebrow}</p>
-                <h2 className={styles.sectionTitle}>{t.limits.title}</h2>
-                <p className={styles.sectionLead}>{t.limits.lead}</p>
-              </div>
-            </Reveal>
-            <Reveal delay={80}>
-              <div className={styles.limitGrid}>
-                {t.limits.items.map((item, i) => (
-                  <article key={item.title} className={styles.limitCard}>
-                    <span>{String(i + 1).padStart(2, "0")}</span>
-                    <h3>{item.title}</h3>
-                    <p>{item.body}</p>
-                  </article>
-                ))}
-              </div>
-            </Reveal>
-          </div>
-        </section>
+            </div>
+          </section>
+        )}
 
         <section className={styles.section} id="contact">
           <div className={styles.container}>
@@ -1007,11 +1126,29 @@ export function PageContent({ audience = "banker" }: PageContentProps) {
                 </div>
                 <div className={styles.contactLinks}>
                   <a href="mailto:julien@jbouix.com">{t.contact.email}</a>
-                  <a href="https://www.linkedin.com/in/julien-bouix/" target="_blank" rel="noopener noreferrer">{t.contact.linkedin}</a>
-                  <a href="/portfolio/portfolio-technique-epoch.pdf" download>{t.contact.pdf}</a>
+                  <a
+                    href="https://www.linkedin.com/in/julien-bouix/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t.contact.linkedin}
+                  </a>
+                  <a
+                    href="https://github.com/JulienBouix1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t.contact.github}
+                  </a>
+                  <a href="/portfolio/portfolio-technique-epoch.pdf" download>
+                    {t.contact.pdf}
+                  </a>
                   <Link href="/decisions">{t.contact.decisions}</Link>
+                  <Link href="/case-studies/entity-resolution">
+                    {t.contact.entityStudy}
+                  </Link>
                   <Link href={isOperator ? "/" : "/operator"}>
-                    {isOperator ? t.contact.bankerLink : t.contact.operatorLink}
+                    {t.contact.switchLabel}
                   </Link>
                 </div>
               </div>
@@ -1019,6 +1156,35 @@ export function PageContent({ audience = "banker" }: PageContentProps) {
           </div>
         </section>
       </main>
+
+      <footer className={styles.siteFooter}>
+        <div className={styles.footerInner}>
+          <span>Julien Bouix · Paris · 2026</span>
+          <div className={styles.footerLinks}>
+            <a href="mailto:julien@jbouix.com">julien@jbouix.com</a>
+            <a
+              href="https://www.linkedin.com/in/julien-bouix/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="https://github.com/JulienBouix1"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+            <Link href="/decisions">
+              {lang === "fr" ? "Décisions" : "Decisions"}
+            </Link>
+            <Link href="/case-studies/entity-resolution">
+              Entity Resolution
+            </Link>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

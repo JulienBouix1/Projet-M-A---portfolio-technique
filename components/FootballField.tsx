@@ -5,7 +5,8 @@ import { useLangStore } from "@/store/lang-store";
 import styles from "./FootballField.module.css";
 
 interface BarData {
-  label: string;
+  id: string;
+  label: { en: string; fr: string };
   low: number;
   high: number;
   median: number;
@@ -14,15 +15,47 @@ interface BarData {
 }
 
 const bars: BarData[] = [
-  { label: "Transaction Comps", low: 5.5, high: 9.0, median: 7.2, colorVar: "var(--accent)", barOpacity: 0.3 },
-  { label: "Trading Comps (adj.)", low: 4.8, high: 7.5, median: 6.0, colorVar: "var(--testing)", barOpacity: 0.3 },
-  { label: "Reverse LBO (25% IRR)", low: 4.0, high: 5.5, median: 4.8, colorVar: "var(--text-3)", barOpacity: 0.2 },
-  { label: "Reverse LBO (20% IRR)", low: 5.0, high: 6.5, median: 5.8, colorVar: "var(--text-3)", barOpacity: 0.2 },
+  {
+    id: "transaction",
+    label: { en: "Transaction Comps", fr: "Comparables transac." },
+    low: 5.5,
+    high: 9.0,
+    median: 7.2,
+    colorVar: "var(--accent)",
+    barOpacity: 0.32,
+  },
+  {
+    id: "trading",
+    label: { en: "Trading Comps (adj.)", fr: "Comparables boursiers" },
+    low: 4.8,
+    high: 7.5,
+    median: 6.0,
+    colorVar: "var(--testing)",
+    barOpacity: 0.3,
+  },
+  {
+    id: "lbo25",
+    label: { en: "Reverse LBO (25% IRR)", fr: "LBO inversé (25% TRI)" },
+    low: 4.0,
+    high: 5.5,
+    median: 4.8,
+    colorVar: "var(--text-3)",
+    barOpacity: 0.22,
+  },
+  {
+    id: "lbo20",
+    label: { en: "Reverse LBO (20% IRR)", fr: "LBO inversé (20% TRI)" },
+    low: 5.0,
+    high: 6.5,
+    median: 5.8,
+    colorVar: "var(--text-3)",
+    barOpacity: 0.22,
+  },
 ];
 
 const AXIS_MIN = 3.5;
 const AXIS_MAX = 10.5;
-const CHART_LEFT = 180;
+const CHART_LEFT = 190;
 const CHART_RIGHT = 620;
 const CHART_WIDTH = CHART_RIGHT - CHART_LEFT;
 const BAR_HEIGHT = 28;
@@ -50,9 +83,12 @@ export default function FootballField() {
           viewBox={`0 0 ${SVG_WIDTH} ${svgHeight}`}
           className={styles.svg}
           role="img"
-          aria-label="Football field valuation chart"
+          aria-label={
+            lang === "fr"
+              ? "Graphique Football Field de valorisation EV/EBITDA"
+              : "Football field EV/EBITDA valuation chart"
+          }
         >
-          {/* Grid lines */}
           {TICKS.map((tick) => (
             <line
               key={tick}
@@ -65,7 +101,6 @@ export default function FootballField() {
             />
           ))}
 
-          {/* Bars */}
           {bars.map((bar, i) => {
             const y = TOP_PADDING + i * (BAR_HEIGHT + BAR_GAP);
             const x1 = xScale(bar.low);
@@ -74,8 +109,7 @@ export default function FootballField() {
             const barWidth = x2 - x1;
 
             return (
-              <g key={bar.label}>
-                {/* Label */}
+              <g key={bar.id}>
                 <text
                   x={CHART_LEFT - 12}
                   y={y + BAR_HEIGHT / 2}
@@ -83,10 +117,9 @@ export default function FootballField() {
                   dominantBaseline="central"
                   className={styles.barLabel}
                 >
-                  {bar.label}
+                  {bar.label[lang]}
                 </text>
 
-                {/* Range bar */}
                 <rect
                   x={x1}
                   y={y}
@@ -98,7 +131,6 @@ export default function FootballField() {
                   opacity={bar.barOpacity}
                 />
 
-                {/* Low value */}
                 <text
                   x={x1 - 4}
                   y={y + BAR_HEIGHT / 2}
@@ -109,7 +141,6 @@ export default function FootballField() {
                   {bar.low.toFixed(1)}x
                 </text>
 
-                {/* High value */}
                 <text
                   x={x2 + 4}
                   y={y + BAR_HEIGHT / 2}
@@ -120,7 +151,6 @@ export default function FootballField() {
                   {bar.high.toFixed(1)}x
                 </text>
 
-                {/* Median dot */}
                 <circle
                   cx={xMed}
                   cy={y + BAR_HEIGHT / 2}
@@ -131,7 +161,6 @@ export default function FootballField() {
             );
           })}
 
-          {/* Argos annotation */}
           <line
             x1={xScale(ARGOS_X)}
             y1={TOP_PADDING - 14}
@@ -140,7 +169,7 @@ export default function FootballField() {
             stroke="var(--text-3)"
             strokeWidth={1.2}
             strokeDasharray="5 3"
-            opacity={0.4}
+            opacity={0.5}
           />
           <text
             x={xScale(ARGOS_X)}
@@ -148,10 +177,9 @@ export default function FootballField() {
             textAnchor="middle"
             className={styles.annotationLabel}
           >
-            Argos 2025 mid-market
+            {lang === "fr" ? "Indice Argos 2025 mid-market" : "Argos 2025 mid-market"}
           </text>
 
-          {/* X-axis ticks */}
           {TICKS.map((tick) => (
             <text
               key={tick}

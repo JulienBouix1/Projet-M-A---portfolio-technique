@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Julien Bouix | Executive Technical Brief (2026)</title>
+    <style>
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      :root {
+        --bg: #f6f4ee;
+        --card: #fffdf8;
+        --white: #ffffff;
+        --ink: #20272b;
+        --ink-2: #4c565c;
+        --ink-3: #666057;
+        --brass: #8f6a3d;
+        --brass-dark: #6f4f2a;
+        --brass-soft: rgba(143, 106, 61, 0.11);
+        --live: #1f5c42;
+        --live-bg: rgba(47, 125, 92, 0.12);
+        --test: #4d5860;
+        --test-bg: rgba(104, 114, 122, 0.13);
+        --spec: #7c5024;
+        --spec-bg: rgba(155, 107, 63, 0.14);
+        --line: rgba(42, 52, 57, 0.2);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #e9e4d9;
+        color: var(--ink);
+        font-family: "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+        font-size: 9pt;
+        line-height: 1.45;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page {
+        width: 210mm;
+        height: 297mm;
+        padding: 13mm 15mm 12mm;
+        background: var(--bg);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      @media screen {
+        .page {
+          margin: 12px auto;
+          box-shadow: 0 10px 30px rgba(32, 39, 43, 0.16);
+        }
+      }
+
+      .topBar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 3.2mm;
+        border-bottom: 0.75pt solid var(--line);
+        margin-bottom: 4.5mm;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 2.5mm;
+      }
+
+      .brandMark {
+        width: 7mm;
+        height: 7mm;
+        border-radius: 1.5mm;
+        border: 0.75pt solid var(--brass);
+        background: var(--white);
+        color: var(--brass-dark);
+        font-family: "JetBrains Mono", Consolas, monospace;
+        font-size: 7.5pt;
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+      }
+
+      .brandName {
+        font-family: "JetBrains Mono", Consolas, monospace;
+        font-size: 7.5pt;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+
+      .sectionTag {
+        font-family: "JetBrains Mono", Consolas, monospace;
+        font-size: 7pt;
+        font-weight: 600;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        color: var(--brass-dark);
+      }
+
+      .body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 4.2mm;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+        font-size: 20.5pt;
+        font-weight: 700;
+        line-height: 1.12;
+        letter-spacing: -0.015em;
+        color: var(--ink);
+      }
+
+      h2 {
+        margin: 0;
+        font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+        font-size: 15.5pt;
+        font-weight: 700;
+        line-height: 1.15;
+        color: var(--ink);
+      }
+
+      h3 {
+        margin: 0;
+        font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+        font-size: 10.5pt;
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--ink);
+      }
+
+      .rule {
+        width: 24mm;
+        height: 1.6pt;
+        background: var(--brass);
+        margin-top: 2.2mm;
+      }
+
+      .lead {
+        margin: 2.2mm 0 0;
+        font-size: 9pt;
+        line-height: 1.5;
+        color: var(--ink-2);
+      }
+
+      .kpiGrid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2.8mm;
+      }
+
+      .kpiCard {
+        padding: 3.2mm 3.4mm;
+        border: 0.65pt solid var(--line);
+        border-radius: 2mm;
+        background: var(--card);
+      }
+
+      .kpiCard .label {
+        display: block;
+        font-family: "JetBrains Mono", Consolas, monospace;
+        font-size: 6.4pt;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+      }
+
+      .kpiCard strong {
+        display: block;
+        margin-top: 1.2mm;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 13.5pt;
+        font-weight: 700;
+        color: var(--brass-dark);
+        line-height: 1.08;
+      }
+
+      .kpiCard p {
+        margin: 1.2mm 0 0;
+        font-size: 7.4pt;
+        line-height: 1.35;
+        color: var(--ink-2);
+      }
+
+      .panel {
+        border: 0.65pt solid var(--line);
+        border-radius: 2mm;
+        background: var(--card);
+        padding: 3.6mm 4mm;
+      }
+
+      .panelTint {
+        background: linear-gradient(135deg, rgba(143, 106, 61, 0.09), rgba(255, 253, 248, 0.94));
+        border-color: rgba(143, 106, 61, 0.36);
+      }
+
+      .kicker {
+        display: block;
+        margin-bottom: 1.6mm;
+        font-family: "JetBrains Mono", Consolas, monospace;
+        font-size: 6.8pt;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--brass-dark);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 2.1mm 2.4mm;
+        border-bottom: 0.5pt solid rgba(42, 52, 57, 0.12);
+        font-size: 8pt;
+        line-height: 1.38;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      th {
+        font-family: "JetBrains Mono", Consolas, monospace;
+        font-size: 6.5pt;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--brass-dark);
+        background: rgba(143, 106, 61, 0.08);
+      }
+
+      .dateCell {
+        font-family: "JetBrains Mono", Consolas, monospace;
+        font-size: 7.2pt;
+        font-weight: 600;
+        color: var(--brass-dark);
+        white-space: nowrap;
+        width: 31mm;
+      }
+
+      .roleCell {
+        font-weight: 700;
+        color: var(--ink);
+        width: 48mm;
+      }
+
+      .pill {
+        display: inline-block;
+        padding: 0.5mm 1.8mm;
+        border-radius: 999px;
+        font-family: "JetBrains Mono", Consolas, monospace;
+        font-size: 6pt;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .pillLive {
+        background: var(--live-bg);
+        color: var(--live);
+      }
+
+      .pillTest {
+        background: var(--test-bg);
+        color: var(--test);
+      }
+
+      .pillSpec {
+        background: var(--spec-bg);
+        color: var(--spec);
+      }
+
+      .twoCol {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3.2mm;
+      }
+
+      .stageGrid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2mm;
+      }
+
+      .stageBox {
+        padding: 2.1mm 2.4mm;
+        border: 0.55pt solid var(--line);
+        border-radius: 1.5mm;
+        background: var(--white);
+      }
+
+      .stageTop {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1mm;
+      }
+
+      .stageNum {
+        font-family: "JetBrains Mono", Consolas, monospace;
+        font-size: 6.6pt;
+        font-weight: 600;
+        color: var(--ink-3);
+      }
+
+      .stageTitle {
+        display: block;
+        font-weight: 700;
+        font-size: 7.8pt;
+        color: var(--ink);
+        line-height: 1.2;
+      }
+
+      .stageSub {
+        margin: 0.8mm 0 0;
+        font-size: 6.9pt;
+        line-height: 1.3;
+        color: var(--ink-2);
+      }
+
+      .rails {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.4mm;
+        margin-top: 2.2mm;
+      }
+
+      .rail {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.8mm 2.8mm;
+        border: 0.55pt solid var(--line);
+        border-left: 2pt solid var(--brass);
+        border-radius: 1.4mm;
+        background: var(--white);
+        font-size: 7.5pt;
+      }
+
+      .cascadeBar {
+        display: flex;
+        height: 6.2mm;
+        border-radius: 1.4mm;
+        overflow: hidden;
+        border: 0.5pt solid var(--line);
+        font-family: "JetBrains Mono", Consolas, monospace;
+        font-size: 6.8pt;
+        font-weight: 700;
+        color: #ffffff;
+        margin: 2.2mm 0;
+      }
+
+      .c1 {
+        width: 70%;
+        background: #2f7d5c;
+        display: grid;
+        place-items: center;
+      }
+
+      .c2 {
+        width: 28%;
+        background: #8f6a3d;
+        display: grid;
+        place-items: center;
+      }
+
+      .c3 {
+        width: 2%;
+        min-width: 7mm;
+        background: #364147;
+        display: grid;
+        place-items: center;
+      }
+
+      .bulletList {
+        margin: 1.5mm 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 1.5mm;
+      }
+
+      .bulletList li {
+        position: relative;
+        padding-left: 3.2mm;
+        font-size: 7.8pt;
+        line-height: 1.4;
+        color: var(--ink-2);
+      }
+
+      .bulletList li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 1.7mm;
+        width: 1.3mm;
+        height: 1.3mm;
+        border-radius: 50%;
+        background: var(--brass);
+      }
+
+      .bulletList strong {
+        color: var(--ink);
+      }
+
+      .gatesGrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.6mm;
+      }
+
+      .gateCard {
+        padding: 3mm 3.4mm;
+        border: 0.6pt solid var(--line);
+        border-radius: 1.8mm;
+        background: var(--white);
+      }
+
+      .gateCard p {
+        margin: 1.2mm 0 0;
+        font-size: 7.7pt;
+        line-height: 1.42;
+        color: var(--ink-2);
+      }
+
+      .eduBar {
+        padding: 2.5mm 3.5mm;
+        border: 0.6pt solid var(--line);
+        border-radius: 1.8mm;
+        background: #f0ebe0;
+        font-size: 7.8pt;
+        color: var(--ink-2);
+      }
+
+      .eduBar strong {
+        font-family: "JetBrains Mono", Consolas, monospace;
+        font-size: 6.8pt;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--brass-dark);
+        margin-right: 2mm;
+      }
+
+      .contactGrid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.4mm;
+        margin-top: 2mm;
+      }
+
+      .contactBox {
+        padding: 2.4mm 3mm;
+        border: 0.55pt solid var(--line);
+        border-radius: 1.5mm;
+        background: var(--white);
+      }
+
+      .contactBox span {
+        display: block;
+        font-family: "JetBrains Mono", Consolas, monospace;
+        font-size: 6.2pt;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ink-3);
+      }
+
+      .contactBox strong {
+        display: block;
+        margin-top: 0.8mm;
+        font-family: "JetBrains Mono", Consolas, monospace;
+        font-size: 7.4pt;
+        color: var(--ink);
+        word-break: break-all;
+      }
+
+      .footer {
+        margin-top: 4mm;
+        padding-top: 2.5mm;
+        border-top: 0.6pt solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", Consolas, monospace;
+        font-size: 6.8pt;
+        color: var(--ink-3);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============================================================
+         PAGE 1: EXECUTIVE PROFILE & CANONICAL TRACK RECORD
+         ============================================================ -->
+    <section class="page">
+      <div>
+        <header class="topBar">
+          <div class="brand">
+            <span class="brandMark">JB</span>
+            <span class="brandName">Julien Bouix</span>
+          </div>
+          <span class="sectionTag">Executive Technical Brief · Dec. 2026</span>
+        </header>
+
+        <div class="body">
+          <div>
+            <span class="kicker">M&amp;A Execution · Strategy &amp; Ops · Agentic AI Systems</span>
+            <h1>Four years of Tech M&amp;A execution paired with audited multi-agent systems.</h1>
+            <div class="rule"></div>
+            <p class="lead">
+              Former Tech M&amp;A Associate at Lincoln International (10+ mandates over 4 years, EUR 1bn+ EV, 5 closed transactions).
+              Between Jan. and Aug. 2026, I founded and led the Epoch Associes R&amp;D program to test how far small-cap M&amp;A execution
+              can be structured into deterministic financial pipelines, hybrid RAG and human-in-the-loop (HITL) controls. Since Aug. 2026,
+              I operate as an Independent AI &amp; Strategy Consultant scoping a confidential agentic M&amp;A / Corporate Development workflow
+              system for a European engineering &amp; consulting group.
+            </p>
+          </div>
+
+          <div class="kpiGrid">
+            <div class="kpiCard">
+              <span class="label">M&amp;A Track Record</span>
+              <strong>EUR 1bn+ EV</strong>
+              <p>10+ tech mandates at Lincoln International, 5 closed deals</p>
+            </div>
+            <div class="kpiCard">
+              <span class="label">Current Mandate</span>
+              <strong>Aug. 2026+</strong>
+              <p>Independent AI &amp; Strategy Consultant (European group)</p>
+            </div>
+            <div class="kpiCard">
+              <span class="label">Epoch R&amp;D Build</span>
+              <strong>12 + 2</strong>
+              <p>Sequential deal stages + 2 control layers (concluded Aug. 2026)</p>
+            </div>
+            <div class="kpiCard">
+              <span class="label">Data &amp; Evals</span>
+              <strong>0% err</strong>
+              <p>7M buyer DB, $0.002/entity cascade, 0% hallucinated SIREN</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <span class="kicker">Canonical Chronology &amp; Transaction Track Record</span>
+            <table>
+              <thead>
+                <tr>
+                  <th>Period</th>
+                  <th>Role &amp; Organization</th>
+                  <th>Scope, Mandates &amp; Verified Outcomes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="dateCell">Aug. 2026 - Present</td>
+                  <td class="roleCell">Independent AI &amp; Strategy Consultant<br /><span style="font-weight:400;color:#666057;">Confidential Mandate (Europe)</span></td>
+                  <td>Scoping a confidential multi-module agentic M&amp;A / CorpDev workflow system for a European engineering &amp; consulting group (workflow architecture, sovereign make-vs-buy stack, evals &amp; HITL governance).</td>
+                </tr>
+                <tr>
+                  <td class="dateCell">Jan. 2026 - Aug. 2026</td>
+                  <td class="roleCell">Founder<br /><span style="font-weight:400;color:#666057;">Epoch Associes (R&amp;D concluded Aug. 2026)</span></td>
+                  <td>Product architecture, domain specifications, code &amp; evaluation of an AI-assisted M&amp;A execution OS: 500K prospects, 7M French buyer DB from public registries, 400K comps engine, hybrid RAG and HITL cockpit.</td>
+                </tr>
+                <tr>
+                  <td class="dateCell">Mar. 2022 - Jan. 2026</td>
+                  <td class="roleCell">M&amp;A Associate, Global Tech Group<br /><span style="font-weight:400;color:#666057;">Lincoln International</span></td>
+                  <td>10+ tech mandates over 4 years (EUR 1bn+ EV). 5 closed transactions: <strong>Medadom</strong> (EUR 200M), <strong>Sciforma</strong> (EUR 250M), <strong>TopSolid</strong> (EUR 150M), <strong>Tinyclues</strong> (c. EUR 50M), <strong>Pictime</strong> (c. EUR 50M).</td>
+                </tr>
+                <tr>
+                  <td class="dateCell">Jun. 2021 - Mar. 2022</td>
+                  <td class="roleCell">Growth Equity / PE Analyst<br /><span style="font-weight:400;color:#666057;">Sagard</span></td>
+                  <td>Buy-side investment screening, financial modeling and execution support across <strong>Laboratoire Destaing</strong>, <strong>Dilitrust</strong> and <strong>I-Tracing</strong>.</td>
+                </tr>
+                <tr>
+                  <td class="dateCell">Mar. 2020 - Sep. 2020</td>
+                  <td class="roleCell">M&amp;A Analyst Intern, Healthcare<br /><span style="font-weight:400;color:#666057;">BNP Paribas</span></td>
+                  <td>Sell-side execution support, valuation workbooks and buyer Q&amp;A preparation on <strong>Inovie</strong> (EUR 1.5bn EV).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="eduBar">
+            <strong>Education</strong>
+            EDHEC Business School (2017-2021, Master in Management + MSc Corporate Finance) &nbsp;|&nbsp;
+            Universite Paris Nanterre (2015-2017, Dual Degree Applied Mathematics &amp; Economics)
+          </div>
+
+          <div class="panel panelTint">
+            <span class="kicker">Core Thesis Behind This Portfolio</span>
+            <p class="lead" style="margin-top:0;">
+              High-stakes financial workflows do not fail because frontier models lack fluency; they fail when probabilistic text generation is allowed
+              to overwrite deterministic accounting, invent legal identifiers or transmit unreviewed outputs. Every technical choice documented in this
+              brief separates deterministic extraction from LLM reasoning and puts human judgment at the terminal gate.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>Julien Bouix · julien@jbouix.com · Paris, France</span>
+        <span>Page 1 / 4</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================
+         PAGE 2: MULTI-AGENT ARCHITECTURE & 12+2 DEAL PIPELINE
+         ============================================================ -->
+    <section class="page">
+      <div>
+        <header class="topBar">
+          <div class="brand">
+            <span class="brandMark">JB</span>
+            <span class="brandName">Julien Bouix</span>
+          </div>
+          <span class="sectionTag">02 · System Architecture &amp; Pipeline</span>
+        </header>
+
+        <div class="body">
+          <div>
+            <span class="kicker">Architecture Map · Epoch Associes R&amp;D Program (Jan. - Aug. 2026)</span>
+            <h2>Twelve infrastructure bricks mapped to concrete M&amp;A failure modes.</h2>
+            <div class="rule"></div>
+            <p class="lead">
+              Every layer enforces a strict transaction constraint: mandate compartmentalization, deterministic financial numbers, exact source lineage,
+              controlled unit economics and mandatory banker review.
+            </p>
+          </div>
+
+          <div class="panel">
+            <span class="kicker">Three-Layer System Blueprint</span>
+            <svg viewBox="0 0 680 184" style="width:100%;height:auto;display:block;" role="img" aria-label="Three-layer system architecture">
+              <!-- Layer 1: Interface & Control -->
+              <text x="4" y="29" font-family="JetBrains Mono, Consolas, monospace" font-size="8" font-weight="700" fill="#6f4f2a">CONTROL</text>
+              <rect x="82" y="8" width="188" height="38" rx="4" fill="#ffffff" stroke="#8f6a3d" stroke-width="1.2" />
+              <text x="176" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#20272b">FastAPI + HTMX Cockpit</text>
+              <text x="176" y="37" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" fill="#666057">5 tabs · Always-on HITL queue</text>
+
+              <rect x="282" y="8" width="188" height="38" rx="4" fill="#ffffff" stroke="#8f6a3d" stroke-width="1.2" />
+              <text x="376" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#20272b">OpenRouter Gateway</text>
+              <text x="376" y="37" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" fill="#666057">Single client · Task-based routing</text>
+
+              <rect x="482" y="8" width="192" height="38" rx="4" fill="#ffffff" stroke="#8f6a3d" stroke-width="1.2" />
+              <text x="578" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#20272b">Langfuse Observability</text>
+              <text x="578" y="37" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" fill="#666057">Prompt versions · Cost &amp; latency</text>
+
+              <!-- Layer 2: Deterministic Processing & Orchestration -->
+              <text x="4" y="96" font-family="JetBrains Mono, Consolas, monospace" font-size="8" font-weight="700" fill="#20272b">PROCESS</text>
+              <rect x="82" y="72" width="110" height="42" rx="4" fill="#fffdf8" stroke="#4c565c" stroke-width="1" />
+              <text x="137" y="90" text-anchor="middle" font-size="9" font-weight="700" fill="#20272b">Docling (MIT)</text>
+              <text x="137" y="103" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="6.8" fill="#666057">PDF tax tables</text>
+
+              <rect x="202" y="72" width="110" height="42" rx="4" fill="#fffdf8" stroke="#4c565c" stroke-width="1" />
+              <text x="257" y="90" text-anchor="middle" font-size="9" font-weight="700" fill="#20272b">openpyxl</text>
+              <text x="257" y="103" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="6.8" fill="#666057">100% Excel formulas</text>
+
+              <rect x="322" y="72" width="110" height="42" rx="4" fill="#fffdf8" stroke="#4c565c" stroke-width="1" />
+              <text x="377" y="90" text-anchor="middle" font-size="9" font-weight="700" fill="#20272b">HTML -&gt; PDF</text>
+              <text x="377" y="103" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="6.8" fill="#666057">Jinja + Playwright</text>
+
+              <rect x="442" y="72" width="110" height="42" rx="4" fill="#fffdf8" stroke="#4c565c" stroke-width="1" />
+              <text x="497" y="90" text-anchor="middle" font-size="9" font-weight="700" fill="#20272b">LangGraph</text>
+              <text x="497" y="103" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="6.8" fill="#666057">Email VP state only</text>
+
+              <rect x="562" y="72" width="112" height="42" rx="4" fill="#fffdf8" stroke="#4c565c" stroke-width="1" />
+              <text x="618" y="90" text-anchor="middle" font-size="9" font-weight="700" fill="#20272b">Playwright</text>
+              <text x="618" y="103" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="6.8" fill="#666057">10+ deal portals</text>
+
+              <!-- Layer 3: Data & Local Inference -->
+              <text x="4" y="160" font-family="JetBrains Mono, Consolas, monospace" font-size="8" font-weight="700" fill="#1f5c42">DATA/GPU</text>
+              <rect x="82" y="138" width="140" height="40" rx="4" fill="#f3f7f4" stroke="#2f7d5c" stroke-width="1.1" />
+              <text x="152" y="155" text-anchor="middle" font-size="9.2" font-weight="700" fill="#20272b">PostgreSQL 16</text>
+              <text x="152" y="168" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="6.8" fill="#1f5c42">pg_trgm · HITL · Logs</text>
+
+              <rect x="232" y="138" width="140" height="40" rx="4" fill="#f3f7f4" stroke="#2f7d5c" stroke-width="1.1" />
+              <text x="302" y="155" text-anchor="middle" font-size="9.2" font-weight="700" fill="#20272b">Qdrant Hybrid</text>
+              <text x="302" y="168" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="6.8" fill="#1f5c42">bge-m3 + BM25 + RRF</text>
+
+              <rect x="382" y="138" width="140" height="40" rx="4" fill="#f3f7f4" stroke="#2f7d5c" stroke-width="1.1" />
+              <text x="452" y="155" text-anchor="middle" font-size="9.2" font-weight="700" fill="#20272b">Neo4j Graph</text>
+              <text x="452" y="168" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="6.8" fill="#1f5c42">Directors · Acquirers</text>
+
+              <rect x="532" y="138" width="142" height="40" rx="4" fill="#f3f7f4" stroke="#2f7d5c" stroke-width="1.1" />
+              <text x="603" y="155" text-anchor="middle" font-size="9.2" font-weight="700" fill="#20272b">vLLM + Qwen 32B</text>
+              <text x="603" y="168" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="6.8" fill="#1f5c42">RTX 4090 · AWQ 4-bit</text>
+
+              <!-- Vertical connectors -->
+              <line x1="176" y1="46" x2="176" y2="70" stroke="#a69d90" stroke-width="0.9" />
+              <line x1="376" y1="46" x2="376" y2="70" stroke="#a69d90" stroke-width="0.9" />
+              <line x1="578" y1="46" x2="578" y2="70" stroke="#a69d90" stroke-width="0.9" />
+              <line x1="152" y1="114" x2="152" y2="136" stroke="#a69d90" stroke-width="0.9" />
+              <line x1="302" y1="114" x2="302" y2="136" stroke="#a69d90" stroke-width="0.9" />
+              <line x1="452" y1="114" x2="452" y2="136" stroke="#a69d90" stroke-width="0.9" />
+              <line x1="603" y1="114" x2="603" y2="136" stroke="#a69d90" stroke-width="0.9" />
+            </svg>
+          </div>
+
+          <div class="panel">
+            <span class="kicker">12 Sequential Deal Stages + 2 Cross-Cutting Layers (Verified Aug. 2026 Audit)</span>
+            <div class="stageGrid">
+              <div class="stageBox">
+                <div class="stageTop"><span class="stageNum">01</span><span class="pill pillLive">Live</span></div>
+                <span class="stageTitle">Sourcing</span>
+                <p class="stageSub">10+ portals, 3-tier ER, exit readiness score</p>
+              </div>
+              <div class="stageBox">
+                <div class="stageTop"><span class="stageNum">02</span><span class="pill pillLive">Live</span></div>
+                <span class="stageTitle">Agent Pitch</span>
+                <p class="stageSub">HTML -&gt; PDF deck, 20 layouts, figure audit</p>
+              </div>
+              <div class="stageBox">
+                <div class="stageTop"><span class="stageNum">03</span><span class="pill pillLive">Live</span></div>
+                <span class="stageTitle">Mandate Signed</span>
+                <p class="stageSub">Code name switch, strict deal_id silo</p>
+              </div>
+              <div class="stageBox">
+                <div class="stageTop"><span class="stageNum">04</span><span class="pill pillTest">In Test</span></div>
+                <span class="stageTitle">Workshop</span>
+                <p class="stageSub">Interview guides + staleness detection</p>
+              </div>
+              <div class="stageBox">
+                <div class="stageTop"><span class="stageNum">05</span><span class="pill pillTest">In Test</span></div>
+                <span class="stageTitle">Datapack</span>
+                <p class="stageSub">Docling + FEC -&gt; formulaic Excel</p>
+              </div>
+              <div class="stageBox">
+                <div class="stageTop"><span class="stageNum">06</span><span class="pill pillTest">In Test</span></div>
+                <span class="stageTitle">Business Plan</span>
+                <p class="stageSub">5-year model, 4 agents, HITL wait gates</p>
+              </div>
+              <div class="stageBox">
+                <div class="stageTop"><span class="stageNum">07</span><span class="pill pillTest">In Test</span></div>
+                <span class="stageTitle">Valuation Engine</span>
+                <p class="stageSub">400K comps, trading + reverse LBO</p>
+              </div>
+              <div class="stageBox">
+                <div class="stageTop"><span class="stageNum">08</span><span class="pill pillTest">In Test</span></div>
+                <span class="stageTitle">Buyer Matching</span>
+                <p class="stageSub">7M entities, INSEE/INPI/BODACC, Neo4j</p>
+              </div>
+              <div class="stageBox">
+                <div class="stageTop"><span class="stageNum">09</span><span class="pill pillTest">In Test</span></div>
+                <span class="stageTitle">IM Writer</span>
+                <p class="stageSub">Competitive vs bilateral, zero price leak</p>
+              </div>
+              <div class="stageBox">
+                <div class="stageTop"><span class="stageNum">10</span><span class="pill pillSpec">Spec</span></div>
+                <span class="stageTitle">Post-IM Ops</span>
+                <p class="stageSub">Outreach tracking &amp; offer comparisons</p>
+              </div>
+              <div class="stageBox">
+                <div class="stageTop"><span class="stageNum">11</span><span class="pill pillSpec">Spec</span></div>
+                <span class="stageTitle">Q&amp;A Agent</span>
+                <p class="stageSub">Hybrid RAG due diligence defense</p>
+              </div>
+              <div class="stageBox">
+                <div class="stageTop"><span class="stageNum">12</span><span class="pill pillSpec">Spec</span></div>
+                <span class="stageTitle">Dataroom Redact</span>
+                <p class="stageSub">Tiered PII &amp; client confidentiality rings</p>
+              </div>
+            </div>
+            <div class="rails">
+              <div class="rail">
+                <strong>CRM Cockpit (FastAPI + HTMX)</strong>
+                <span class="pill pillLive">Live · Always-on</span>
+              </div>
+              <div class="rail">
+                <strong>Email Intelligence (LangGraph VP)</strong>
+                <span class="pill pillTest">In Test · No Send Ever</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <span class="kicker">Key Architecture Decisions (DEC-001 to DEC-007 · Jan. - Jun. 2026)</span>
+            <ul class="bulletList">
+              <li><strong>DEC-001 (2026-01):</strong> Deterministic PDF/Excel extraction (Docling + openpyxl) over LLM figure generation.</li>
+              <li><strong>DEC-002 (2026-01):</strong> Single OpenRouter LLM gateway; zero direct vendor SDK imports in business modules.</li>
+              <li><strong>DEC-004 (2026-03):</strong> Plain sequential Python + Pydantic for linear pipelines; LangGraph strictly limited to stateful Email VP memory.</li>
+              <li><strong>DEC-005 (2026-04):</strong> Direct INSEE SIRENE, INPI RNE and BODACC ingestion to build a 7M-record buyer DB without Pappers API fees.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>Julien Bouix · julien@jbouix.com · Full decisions log at /portfolio/decisions</span>
+        <span>Page 2 / 4</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================
+         PAGE 3: EVALS SCORECARD, HYBRID RAG & WORKFLOW COMPARISON
+         ============================================================ -->
+    <section class="page">
+      <div>
+        <header class="topBar">
+          <div class="brand">
+            <span class="brandMark">JB</span>
+            <span class="brandName">Julien Bouix</span>
+          </div>
+          <span class="sectionTag">03 · Evals, Unit Economics &amp; Hybrid RAG</span>
+        </header>
+
+        <div class="body">
+          <div>
+            <span class="kicker">Measured Engineering Benchmarks</span>
+            <h2>99.6% unit-cost reduction, 0% hallucinated SIREN, exact numeric recall.</h2>
+            <div class="rule"></div>
+            <p class="lead">
+              Production reliability on 500,000 daily French company records and multi-hundred-page financial datarooms requires structural guarantees
+              at both the entity-resolution and retrieval layers.
+            </p>
+          </div>
+
+          <div class="twoCol">
+            <div class="panel">
+              <span class="kicker">Eval 01 · 3-Tier Entity Resolution Cascade</span>
+              <h3>$0.002 vs $0.50 per resolution</h3>
+              <div class="cascadeBar">
+                <div class="c1">70% pg_trgm</div>
+                <div class="c2">28% Qwen 32B</div>
+                <div class="c3">2%</div>
+              </div>
+              <table>
+                <tbody>
+                  <tr>
+                    <td><strong>Tier 1 (pg_trgm)</strong></td>
+                    <td>70% · EUR 0 · &lt;50ms · Postgres index</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tier 2 (Qwen 32B)</strong></td>
+                    <td>28% · ~$0 · ~600ms · vLLM guided JSON</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tier 3 (Frontier)</strong></td>
+                    <td>&lt;2% · $0.50 · ~2.5s · SIRENE verified</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Daily cost @ 500K</strong></td>
+                    <td><strong>~$1,000</strong> vs ~$250,000 LLM-only</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Hallucinated SIREN</strong></td>
+                    <td><strong>0%</strong> (structural) vs ~1% (~5K/day)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <span class="kicker">Eval 02 · Hybrid RAG Retrieval Stack</span>
+              <h3>Exact numbers + strict deal silos</h3>
+              <ul class="bulletList" style="margin-top:2mm;">
+                <li><strong>Namespace Isolation:</strong> Strict Qdrant isolation <code>deal_{id}_{type}</code> guarantees zero cross-mandate data leakage.</li>
+                <li><strong>Dense + Sparse Search:</strong> <code>bge-m3</code> (1024d) combined with <code>BM25</code> sparse vectors prevents numeric drift (never confuses EUR 1.24M with EUR 1.42M).</li>
+                <li><strong>Fusion &amp; Reranking:</strong> Reciprocal Rank Fusion (RRF) followed by <code>bge-reranker-v2-m3</code> cross-encoder within a 200-400ms latency budget.</li>
+                <li><strong>Schema Enforcement:</strong> <code>require_citation=True</code> attaches (file, page, cell, reliability tag) to every output figure or halts generation.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="panel">
+            <span class="kicker">Naive LLM Prompt vs Audited Agentic System (3 Core Transaction Workflows)</span>
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:22%;">Workflow &amp; Gain</th>
+                  <th style="width:34%;">Naive Frontier Prompt (Failure Mode)</th>
+                  <th style="width:44%;">Audited Agentic Pipeline (Contract + Citation + HITL)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>EBITDA Adjustment</strong><br />FEC &amp; Tax Filings<br /><span class="pill pillLive" style="margin-top:1mm;">4h -&gt; 18 min</span></td>
+                  <td>Misreads form 2052 line FR, double-counts non-recurring items, outputs ungrounded EUR 1.35M figure with zero cell coordinates.</td>
+                  <td>Docling + openpyxl deterministic parsing, typed Pydantic <code>EbitdaAdjustment</code>, exact coordinate (<code>FEC_2023.xlsx · G487 · 6226</code>), Devil's Advocate buyer challenge + HITL sign-off.</td>
+                </tr>
+                <tr>
+                  <td><strong>Buyer Matching</strong><br />7M French Entities<br /><span class="pill pillLive" style="margin-top:1mm;">2d -&gt; 35 min</span></td>
+                  <td>Returns generic top-10 names, misses holding-level serial consolidators and fabricates ~1% non-existent 9-digit SIREN numbers.</td>
+                  <td>Direct SIRENE + INPI RNE + BODACC + Neo4j multi-hop director graph, guided decoding locked to verified SIRENs (0% invented IDs), manual banker curation &amp; outreach.</td>
+                </tr>
+                <tr>
+                  <td><strong>Dataroom Q&amp;A</strong><br />Due Diligence<br /><span class="pill pillLive" style="margin-top:1mm;">3h -&gt; 12 min</span></td>
+                  <td>Dense-only retrieval pulls superseded Workshop 1 figures and fabricates "zero churn" assurances without cohort evidence.</td>
+                  <td>Qdrant hybrid RAG inside <code>deal_{id}_{type}</code>, mandatory source coordinates + reliability tag, automatic <code>"not available"</code> refusal when evidence is missing, HITL release queue.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>Julien Bouix · julien@jbouix.com · Entity Resolution case study at /portfolio/case-studies/entity-resolution</span>
+        <span>Page 3 / 4</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================
+         PAGE 4: GOVERNANCE, VALUATION RIGOR & ONGOING ADVISORY
+         ============================================================ -->
+    <section class="page">
+      <div>
+        <header class="topBar">
+          <div class="brand">
+            <span class="brandMark">JB</span>
+            <span class="brandName">Julien Bouix</span>
+          </div>
+          <span class="sectionTag">04 · Governance, Valuation &amp; Advisory</span>
+        </header>
+
+        <div class="body">
+          <div>
+            <span class="kicker">Refusal Engineering &amp; Enterprise Deployment</span>
+            <h2>Four deliberate refusal gates, banker-controlled valuation and live advisory.</h2>
+            <div class="rule"></div>
+          </div>
+
+          <div class="panel panelTint">
+            <span class="kicker">4 Deliberate Engineering Refusal Gates</span>
+            <div class="gatesGrid">
+              <div class="gateCard">
+                <h3>01 · No Send Ever</h3>
+                <p>Hard product invariant: no agent has credentials or code paths to transmit external emails. Every draft stops in the Analyst HITL queue.</p>
+              </div>
+              <div class="gateCard">
+                <h3>02 · Missing-Citation Block</h3>
+                <p>Pitch, datapack and Q&amp;A exports halt automatically whenever a KPI lacks a verified (file, page, cell, reliability) lineage record.</p>
+              </div>
+              <div class="gateCard">
+                <h3>03 · 3-Revision Circuit Breaker</h3>
+                <p>If any section fails adversarial Devil's Advocate review three times, automated generation stops and escalates to human intervention.</p>
+              </div>
+              <div class="gateCard">
+                <h3>04 · Low-Confidence Refusal</h3>
+                <p>Below calibrated retrieval thresholds, modules return "not available" rather than interpolating EBITDA, retention or multiples.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <span class="kicker">Valuation Triangulation · Football Field (EV / EBITDA)</span>
+            <svg viewBox="0 0 660 156" style="width:100%;height:auto;display:block;margin-top:1.5mm;" role="img" aria-label="Football field valuation chart">
+              <line x1="210" y1="20" x2="210" y2="132" stroke="#d5cfc2" stroke-width="0.6" />
+              <line x1="274" y1="20" x2="274" y2="132" stroke="#d5cfc2" stroke-width="0.6" />
+              <line x1="338" y1="20" x2="338" y2="132" stroke="#d5cfc2" stroke-width="0.6" />
+              <line x1="402" y1="20" x2="402" y2="132" stroke="#d5cfc2" stroke-width="0.6" />
+              <line x1="466" y1="20" x2="466" y2="132" stroke="#d5cfc2" stroke-width="0.6" />
+              <line x1="530" y1="20" x2="530" y2="132" stroke="#d5cfc2" stroke-width="0.6" />
+              <line x1="594" y1="20" x2="594" y2="132" stroke="#d5cfc2" stroke-width="0.6" />
+
+              <!-- Row 1: Transaction Comps 5.5 - 9.0, med 7.2 -->
+              <text x="166" y="34" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="8.5" fill="#4c565c">TRANSACTION COMPS</text>
+              <rect x="306" y="23" width="224" height="19" rx="4" fill="#8f6a3d" opacity="0.34" />
+              <circle cx="415" cy="32.5" r="4.5" fill="#8f6a3d" />
+              <text x="300" y="35" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="7.5" fill="#666057">5.5x</text>
+              <text x="536" y="35" text-anchor="start" font-family="JetBrains Mono, Consolas, monospace" font-size="7.5" fill="#666057">9.0x</text>
+
+              <!-- Row 2: Trading Comps 4.8 - 7.5, med 6.0 -->
+              <text x="166" y="62" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="8.5" fill="#4c565c">TRADING COMPS (ADJ.)</text>
+              <rect x="261" y="51" width="173" height="19" rx="4" fill="#68727a" opacity="0.3" />
+              <circle cx="338" cy="60.5" r="4.5" fill="#68727a" />
+              <text x="255" y="63" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="7.5" fill="#666057">4.8x</text>
+              <text x="440" y="63" text-anchor="start" font-family="JetBrains Mono, Consolas, monospace" font-size="7.5" fill="#666057">7.5x</text>
+
+              <!-- Row 3: Reverse LBO 25% IRR 4.0 - 5.5, med 4.8 -->
+              <text x="166" y="90" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="8.5" fill="#4c565c">REVERSE LBO (25% IRR)</text>
+              <rect x="210" y="79" width="96" height="19" rx="4" fill="#666057" opacity="0.22" />
+              <circle cx="261" cy="88.5" r="4.5" fill="#666057" />
+              <text x="204" y="91" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="7.5" fill="#666057">4.0x</text>
+              <text x="312" y="91" text-anchor="start" font-family="JetBrains Mono, Consolas, monospace" font-size="7.5" fill="#666057">5.5x</text>
+
+              <!-- Row 4: Reverse LBO 20% IRR 5.0 - 6.5, med 5.8 -->
+              <text x="166" y="118" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="8.5" fill="#4c565c">REVERSE LBO (20% IRR)</text>
+              <rect x="274" y="107" width="96" height="19" rx="4" fill="#666057" opacity="0.22" />
+              <circle cx="325" cy="116.5" r="4.5" fill="#666057" />
+              <text x="268" y="119" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="7.5" fill="#666057">5.0x</text>
+              <text x="376" y="119" text-anchor="start" font-family="JetBrains Mono, Consolas, monospace" font-size="7.5" fill="#666057">6.5x</text>
+
+              <!-- Argos ref line at 8.5x -->
+              <line x1="498" y1="14" x2="498" y2="132" stroke="#666057" stroke-width="1" stroke-dasharray="4 3" opacity="0.6" />
+              <text x="498" y="10" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="7.5" fill="#666057">Argos 2025 mid-market (8.5x)</text>
+
+              <!-- X axis -->
+              <text x="210" y="148" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="8" fill="#666057">4x</text>
+              <text x="274" y="148" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="8" fill="#666057">5x</text>
+              <text x="338" y="148" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="8" fill="#666057">6x</text>
+              <text x="402" y="148" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="8" fill="#666057">7x</text>
+              <text x="466" y="148" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="8" fill="#666057">8x</text>
+              <text x="530" y="148" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="8" fill="#666057">9x</text>
+              <text x="594" y="148" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="8" fill="#666057">10x</text>
+            </svg>
+            <p class="lead" style="margin-top:1.5mm;font-size:8pt;">
+              Transaction comps (400K MAKB + CFNews deals) anchor the range; trading comps apply mandatory DLOM (20-35%) and size discounts;
+              reverse LBO caps financial-sponsor pricing. All Excel cells are native formulas; the banker sets the weights.
+            </p>
+          </div>
+
+          <div class="panel">
+            <span class="kicker">Current Independent Advisory Mandate (Aug. 2026 - Present)</span>
+            <h3>Scoping an enterprise agentic M&amp;A / CorpDev system for a European engineering &amp; consulting group</h3>
+            <ul class="bulletList" style="margin-top:2mm;">
+              <li><strong>Workflow Decomposition:</strong> Structuring target screening, financial extraction, synergy validation and IC memo preparation into modular agent contracts with named human owners.</li>
+              <li><strong>Sovereign Stack &amp; Security:</strong> Evaluating deterministic parsers, hybrid retrieval, model routing and strict per-deal isolation compatible with European enterprise IT standards.</li>
+              <li><strong>Pre-Production Evals:</strong> Establishing golden datasets, citation-coverage KPIs and refusal gates prior to production rollout.</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <span class="kicker">Contact &amp; Interactive Technical Portfolio</span>
+            <div class="contactGrid">
+              <div class="contactBox">
+                <span>Direct Email</span>
+                <strong>julien@jbouix.com</strong>
+              </div>
+              <div class="contactBox">
+                <span>LinkedIn</span>
+                <strong>linkedin.com/in/julien-bouix</strong>
+              </div>
+              <div class="contactBox">
+                <span>GitHub</span>
+                <strong>github.com/JulienBouix1</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>Julien Bouix · Independent AI &amp; Strategy Consultant · Ex-Lincoln International Tech M&amp;A</span>
+        <span>Page 4 / 4</span>
+      </footer>
+    </section>
+  </body>
+</html>
