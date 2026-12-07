@@ -1,6 +1,7 @@
 .page {
   position: relative;
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 .page main {
@@ -9,7 +10,7 @@
 
 .section {
   position: relative;
-  padding: 96px 24px;
+  padding: 72px 24px;
 }
 
 .section[id]:not(.hero) {
@@ -86,9 +87,13 @@
 }
 
 .hero {
-  padding-top: 128px;
-  padding-bottom: 72px;
-  background: linear-gradient(180deg, rgba(255, 253, 250, 0.88), rgba(246, 244, 238, 0));
+  padding-top: 112px;
+  padding-bottom: 56px;
+  background: linear-gradient(180deg, rgba(255, 253, 250, 0.92), rgba(246, 244, 238, 0));
+}
+
+.heroWrap {
+  max-width: 880px;
 }
 
 .heroGrid {
@@ -100,20 +105,68 @@
 
 .heroTitle {
   margin: 0;
-  max-width: 820px;
+  max-width: 840px;
   font-family: var(--font-display), serif;
-  font-size: clamp(2.55rem, 5.4vw, 5.2rem);
+  font-size: clamp(2.25rem, 4.3vw, 3.85rem);
   font-weight: 600;
-  letter-spacing: 0;
-  line-height: 1.02;
+  letter-spacing: -0.015em;
+  line-height: 1.06;
   color: var(--text);
 }
 
 .heroLead {
-  margin: 28px 0 0;
-  max-width: 760px;
-  font-size: clamp(16px, 1.25vw, 19px);
-  line-height: 1.72;
+  margin: 22px 0 0;
+  max-width: 700px;
+  font-size: clamp(15.5px, 1.18vw, 18px);
+  line-height: 1.68;
+  color: var(--text-2);
+}
+
+.kpiRibbon {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 44px;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 253, 250, 0.88);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 12px 28px rgba(47, 43, 35, 0.06);
+  overflow: hidden;
+}
+
+.kpiCell {
+  padding: 20px 22px;
+  border-right: 1px solid var(--border);
+}
+
+.kpiCell:last-child {
+  border-right: 0;
+}
+
+.kpiLabel {
+  display: block;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.kpiValue {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-display), serif;
+  font-size: clamp(1.55rem, 2.2vw, 2.05rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--text);
+}
+
+.kpiDetail {
+  margin: 7px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
   color: var(--text-2);
 }
 
@@ -1277,4 +1330,107 @@
   .caveatBox {
     padding: 20px;
   }
+
+  .kpiRibbon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 32px;
+  }
+
+  .kpiCell {
+    padding: 16px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .kpiCell:nth-child(odd) {
+    border-right: 1px solid var(--border);
+  }
+
+  .kpiCell:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .contactDark {
+    grid-template-columns: 1fr;
+    padding: 26px 20px;
+  }
+}
+
+.contactDark {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+  gap: 32px;
+  align-items: center;
+  padding: 40px 42px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #1d2428 0%, #262f35 100%);
+  color: #f6f4ee;
+  box-shadow: 0 20px 48px rgba(24, 30, 34, 0.18);
+}
+
+.contactDarkEyebrow {
+  margin: 0 0 12px;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d1ad7d;
+}
+
+.contactDarkCopy h2 {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.12;
+  color: #ffffff;
+}
+
+.contactDarkCopy p:last-child {
+  margin: 14px 0 0;
+  max-width: 540px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: rgba(246, 244, 238, 0.78);
+}
+
+.contactDarkLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.contactDarkLinks a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 9px 14px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(246, 244, 238, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #f6f4ee;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.contactDarkLinks a:hover {
+  border-color: #d1ad7d;
+  background: rgba(209, 173, 125, 0.16);
+}
+
+.contactPrimary {
+  border-color: transparent !important;
+  background: #b98e57 !important;
+  color: #161b1e !important;
+  font-weight: 600 !important;
+}
+
+.contactPrimary:hover {
+  background: #cfa46c !important;
 }

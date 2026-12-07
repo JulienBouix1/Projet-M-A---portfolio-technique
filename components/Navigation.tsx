@@ -62,13 +62,13 @@ export function Navigation({ sections = [] }: NavigationProps) {
       <div className={styles.inner}>
         {sections.length > 0 ? (
           <a className={styles.brand} href="#top">
-            <span className={styles.brandMark}>JB</span>
-            <span className={styles.brandName}>Julien Bouix</span>
+            <span className={styles.brandMark}>EA</span>
+            <span className={styles.brandName}>Epoch Associés</span>
           </a>
         ) : (
           <Link className={styles.brand} href="/">
-            <span className={styles.brandMark}>JB</span>
-            <span className={styles.brandName}>Julien Bouix</span>
+            <span className={styles.brandMark}>EA</span>
+            <span className={styles.brandName}>Epoch Associés</span>
           </Link>
         )}
 

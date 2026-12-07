@@ -23,9 +23,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Julien Bouix | M&A Execution & Agentic AI Systems",
+  title: "Epoch Associés | Technical Portfolio · Multi-Agent M&A Architecture",
   description:
-    "Technical portfolio of Julien Bouix, Independent AI & Strategy Consultant and former Tech M&A Associate at Lincoln International. Audited multi-agent M&A workflows, hybrid RAG, entity resolution and evaluation benchmarks.",
+    "Technical showcase of Epoch Associés, an audited multi-agent M&A execution system built by Julien Bouix: 12-stage deal pipeline, 7M-entity buyer engine, hybrid RAG, unit-cost cascades and HITL control cockpit.",
 };
 
 export const viewport: Viewport = {
